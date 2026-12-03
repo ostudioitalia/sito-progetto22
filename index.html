@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROGETTO22 — Architettura e Ingegneria | Pistoia</title>
+    <meta name="description" content="PROGETTO22 — Arch. Giorgio Pinelli e Ing. Marco Coppini. Progettazione integrata, gestione tecnica di cantiere, sicurezza CSP/CSE e consulenza specialistica.">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configurazione Tailwind Minimalista ispirata a zpstudio.it -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        ink: '#111111',
+                        anthracite: '#2B2B2B',
+                        muted: '#666666',
+                        subtle: '#999999',
+                        hairline: '#E2E2E2',
+                        surface: '#FAFAFA'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            background-color: #FFFFFF;
+            color: #111111;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Rivelazione discreta allo scorrimento */
+        .reveal {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Focus input minimale */
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #111111;
+        }
+
+        /* Transizione fluida tra Foto 1 (fissa) e Foto 2 (hover su desktop / tap su mobile) */
+        .project-card .img-secondary {
+            opacity: 0;
+            transition: opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        @media (hover: hover) {
+            .project-card:hover .img-secondary {
+                opacity: 1;
+            }
+        }
+        .project-card.is-tapped .img-secondary {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-ink selection:text-white">
+
+    <!-- ==================== HEADER FISSO MINIMALE ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-sm border-b border-hairline">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-12 h-[68px] md:h-20 flex items-center justify-between gap-3">
+            <!-- Logo SVG PROGETTO22 (Scalabile su schermi da 360px) -->
+            <a href="#" class="flex items-center gap-2.5 sm:gap-3.5 group min-w-0" aria-label="PROGETTO22 Home">
+                <svg class="w-8 h-8 sm:w-9 sm:h-9 text-ink shrink-0 transition-transform duration-300 group-hover:scale-[1.03]" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="0,0 32,0 14,44 0,44" fill="#111111"/>
+                    <polygon points="36,0 44,0 44,44 18,44" fill="#111111"/>
+                    <text x="23" y="39" fill="#FFFFFF" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="-0.5">22</text>
+                </svg>
+                <div class="flex flex-col leading-none truncate">
+                    <span class="text-xs sm:text-sm font-medium tracking-[0.18em] sm:tracking-[0.22em] uppercase text-ink">
+                        PROGET<span class="inline-block -skew-x-12 font-bold">T</span>O<span class="font-bold">22</span>
+                    </span>
+                    <span class="text-[8px] sm:text-[9px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-subtle mt-1 truncate">Architettura e Ingegneria</span>
+                </div>
+            </a>
+
+            <!-- Navigazione Desktop -->
+            <nav class="hidden md:flex items-center gap-10 text-xs tracking-[0.14em] uppercase text-muted">
+                <a href="#progetti" class="hover:text-ink transition-colors">Progetti</a>
+                <a href="#servizi" class="hover:text-ink transition-colors">Servizi</a>
+                <a href="#studio" class="hover:text-ink transition-colors">Studio</a>
+                <a href="#contatti" class="hover:text-ink transition-colors">Contatti</a>
+            </nav>
+
+            <!-- Toggle Menu Mobile (Target tattile >= 44px) -->
+            <button id="mobile-menu-btn" type="button" aria-label="Apri menu di navigazione" aria-expanded="false" class="md:hidden inline-flex items-center justify-center gap-2 min-h-[44px] px-3 -mr-2 text-[11px] uppercase tracking-[0.16em] text-ink shrink-0">
+                <span>Menu</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="3" y1="8" x2="21" y2="8"/>
+                    <line x1="3" y1="16" x2="21" y2="16"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Overlay Menu Mobile Full-Screen -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 z-50 hidden md:hidden bg-white flex flex-col justify-between px-5 sm:px-8 py-5" role="dialog" aria-modal="true" aria-label="Menu di navigazione">
+        <!-- Intestazione Overlay -->
+        <div class="flex items-center justify-between h-[48px] border-b border-hairline pb-4">
+            <span class="text-[11px] uppercase tracking-[0.2em] text-subtle">Navigazione</span>
+            <button id="mobile-menu-close" type="button" aria-label="Chiudi menu" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 -mr-2 text-[11px] uppercase tracking-[0.16em] text-ink">
+                <span>Chiudi</span>
+                <span class="text-base leading-none">&times;</span>
+            </button>
+        </div>
+
+        <!-- Voci di Navigazione Principali -->
+        <nav class="flex flex-col divide-y divide-hairline border-y border-hairline my-auto">
+            <a href="#progetti" class="mobile-nav-link py-5 flex items-baseline justify-between group">
+                <span class="text-2xl font-light tracking-[-0.01em] text-ink">Progetti</span>
+                <span class="text-xs font-mono text-subtle">01</span>
+            </a>
+            <a href="#servizi" class="mobile-nav-link py-5 flex items-baseline justify-between group">
+                <span class="text-2xl font-light tracking-[-0.01em] text-ink">Servizi</span>
+                <span class="text-xs font-mono text-subtle">02</span>
+            </a>
+            <a href="#studio" class="mobile-nav-link py-5 flex items-baseline justify-between group">
+                <span class="text-2xl font-light tracking-[-0.01em] text-ink">Studio</span>
+                <span class="text-xs font-mono text-subtle">03</span>
+            </a>
+            <a href="#contatti" class="mobile-nav-link py-5 flex items-baseline justify-between group">
+                <span class="text-2xl font-light tracking-[-0.01em] text-ink">Contatti</span>
+                <span class="text-xs font-mono text-subtle">04</span>
+            </a>
+        </nav>
+
+        <!-- Recapiti Rapidi in Fondo al Menu -->
+        <div class="pt-4 text-xs text-muted space-y-1.5">
+            <p class="text-ink font-medium">PROGETTO22 &mdash; Pistoia</p>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <a href="tel:+3905731947940" class="font-mono text-ink underline underline-offset-4">0573-1947940</a>
+                <a href="mailto:info@progetto22.com" class="text-ink underline underline-offset-4">info@progetto22.com</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 1. HERO EDITORIALE ==================== -->
+    <section class="pt-28 pb-16 md:pt-44 md:pb-28 border-b border-hairline">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-12">
+            
+            <!-- Metadati superiori impilati su mobile -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-10 md:mb-14 border-b border-hairline text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-subtle">
+                <span>Arch. Giorgio Pinelli &bull; Ing. Marco Coppini</span>
+                <span>Pistoia</span>
+            </div>
+
+            <!-- Titolo con Tipografia Fluida e Sottotitolo -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end">
+                <div class="lg:col-span-8">
+                    <h1 style="font-size: clamp(2rem, 7.2vw, 3.6rem);" class="font-light tracking-[-0.025em] leading-[1.12] text-ink break-words">
+                        PROGETTO22 — Architettura e Ingegneria.
+                    </h1>
+                </div>
+                <div class="lg:col-span-4 space-y-6 md:space-y-8">
+                    <p class="text-sm sm:text-base text-muted font-light leading-relaxed">
+                        Progettazione integrata, gestione tecnica di cantiere, sicurezza e consulenza specialistica.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-6 sm:gap-8 text-xs uppercase tracking-[0.15em]">
+                        <a href="#progetti" class="text-ink border-b border-ink py-1.5 hover:text-muted hover:border-muted transition-colors">
+                            Progetti Selezionati
+                        </a>
+                        <a href="#contatti" class="text-muted py-1.5 hover:text-ink transition-colors">
+                            Contatti &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 2. PROGETTI SELEZIONATI (GRIGLIA RESPONSIVE) ==================== -->
+    <section id="progetti" class="py-16 sm:py-24 md:py-32 border-b border-hairline">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-12">
+            
+            <!-- Intestazione Sezione -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 mb-10 sm:mb-16 border-b border-hairline reveal">
+                <div>
+                    <span class="text-[11px] uppercase tracking-[0.18em] text-subtle block mb-1.5">01 / Opere</span>
+                    <h2 class="text-2xl sm:text-3xl font-light tracking-[-0.015em] text-ink">Progetti Selezionati</h2>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-4">
+                    <span class="text-[11px] text-subtle md:hidden">Tocca una scheda per vista 2</span>
+                    <span class="text-xs font-mono text-subtle">2026 &mdash; 2012</span>
+                </div>
+            </div>
+
+            <!-- Griglia: 1 colonna su mobile (<768px), 2 colonne su tablet/desktop (>=768px) -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10 sm:gap-y-16">
+                <!-- Popolato dinamicamente via JavaScript -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 3. SERVIZI / AREE DI COMPETENZA ==================== -->
+    <section id="servizi" class="py-16 sm:py-24 md:py-32 border-b border-hairline">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-12">
+            
+            <div class="mb-10 sm:mb-16 reveal">
+                <span class="text-[11px] uppercase tracking-[0.18em] text-subtle block mb-1.5">02 / Aree di Competenza</span>
+                <h2 class="text-2xl sm:text-3xl font-light tracking-[-0.015em] text-ink">Servizi Professionali</h2>
+            </div>
+
+            <!-- Griglia Bordo 1px Pulita (1 col mobile, 2 col tablet, 3 col desktop) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-hairline reveal">
+                
+                <!-- 01 -->
+                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline flex flex-col justify-between space-y-5 sm:space-y-6">
+                    <span class="text-xs font-mono text-subtle">01.</span>
+                    <div class="space-y-2.5 sm:space-y-3">
+                        <h3 class="text-base sm:text-lg font-normal text-ink leading-snug">Progettazione Architettonica ed Esecutiva</h3>
+                        <p class="text-sm text-muted font-light leading-relaxed">
+                            Nuove costruzioni, interior design, studi di fattibilità, progettazione preliminare, definitiva ed esecutiva con dettagli costruttivi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 02 -->
+                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline flex flex-col justify-between space-y-5 sm:space-y-6">
+                    <span class="text-xs font-mono text-subtle">02.</span>
+                    <div class="space-y-2.5 sm:space-y-3">
+                        <h3 class="text-base sm:text-lg font-normal text-ink leading-snug">Ingegneria Strutturale e Direzione Lavori</h3>
+                        <p class="text-sm text-muted font-light leading-relaxed">
+                            Calcolo strutturale, adeguamento e miglioramento sismico, direzione lavori architettonica e strutturale, contabilità di cantiere e collaudi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 03 -->
+                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline flex flex-col justify-between space-y-5 sm:space-y-6">
+                    <span class="text-xs font-mono text-subtle">03.</span>
+                    <div class="space-y-2.5 sm:space-y-3">
+                        <h3 class="text-base sm:text-lg font-normal text-ink leading-snug">Project &amp; Construction Management</h3>
+                        <p class="text-sm text-muted font-light leading-relaxed">
+                            Gestione integrata di commesse complesse, pianificazione tempi e costi, coordinamento multidisciplinare e supporto a imprese e general contractor.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 04 (Sicurezza senza attribuzione nominativa) -->
+                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline flex flex-col justify-between space-y-5 sm:space-y-6">
+                    <span class="text-xs font-mono text-subtle">04.</span>
+                    <div class="space-y-2.5 sm:space-y-3">
+                        <h3 class="text-base sm:text-lg font-normal text-ink leading-snug">Sicurezza nei Cantieri (CSP / CSE, PSC, POS e PiMUS)</h3>
+                        <p class="text-sm text-muted font-light leading-relaxed">
+                            Coordinamento della sicurezza in fase di progettazione ed esecuzione, redazione Piani di Sicurezza e Coordinamento, Piani Operativi di Sicurezza e PiMUS.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 05 -->
+                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline flex flex-col justify-between space-y-5 sm:space-y-6">
+                    <span class="text-xs font-mono text-subtle">05.</span>
+                    <div class="space-y-2.5 sm:space-y-3">
+                        <h3 class="text-base sm:text-lg font-normal text-ink leading-snug">Ristrutturazioni, Restauro e Recupero Edilizio</h3>
+                        <p class="text-sm text-muted font-light leading-relaxed">
+                            Interventi di recupero del patrimonio edilizio esistente e storico, consolidamenti statici, riqualificazione energetica e pratiche Soprintendenza.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 06 -->
+                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline flex flex-col justify-between space-y-5 sm:space-y-6">
+                    <span class="text-xs font-mono text-subtle">06.</span>
+                    <div class="space-y-2.5 sm:space-y-3">
+                        <h3 class="text-base sm:text-lg font-normal text-ink leading-snug">Due Diligence Tecnica, Urbanistica e Catastale</h3>
+                        <p class="text-sm text-muted font-light leading-relaxed">
+                            Verifiche di conformità urbanistica e catastale, sanatorie edilizie, pratiche SUAP, CILA, SCIA e Permessi di Costruire.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 4. STUDIO / I FONDATORI ==================== -->
+    <section id="studio" class="py-16 sm:py-24 md:py-32 border-b border-hairline">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-12">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 reveal">
+                
+                <!-- Colonna Sinistra -->
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="text-[11px] uppercase tracking-[0.18em] text-subtle block">03 / Lo Studio</span>
+                    <h2 class="text-2xl sm:text-3xl font-light tracking-[-0.015em] leading-snug text-ink">
+                        Sinergia professionale tra architettura e ingegneria.
+                    </h2>
+                    <p class="text-sm text-muted font-light leading-relaxed">
+                        PROGETTO22 nasce dall'unione delle competenze professionali dell'Arch. Giorgio Pinelli e dell'Ing. Marco Coppini. Con sede operativa nel centro di Pistoia, lo studio garantisce un presidio tecnico unitario e continuo lungo l'intero ciclo dell'opera, dallo studio di fattibilità al collaudo finale.
+                    </p>
+                </div>
+
+                <!-- Colonna Destra: I Due Fondatori (impilati su mobile, 2 colonne da sm in poi) -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10 lg:border-l lg:border-hairline lg:pl-12">
+                    
+                    <!-- Arch. Giorgio Pinelli -->
+                    <div class="pt-6 border-t border-hairline sm:border-t-0 sm:pt-0 space-y-3.5">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-[0.18em] text-subtle">Fondatore</span>
+                            <h3 class="text-lg font-medium text-ink mt-1">Arch. Giorgio Pinelli</h3>
+                            <p class="text-xs text-muted mt-1">Ordine degli Architetti di Firenze &mdash; Matr. A8289</p>
+                        </div>
+                        <p class="text-sm text-muted font-light leading-relaxed">
+                            Progettazione architettonica, restauro e recupero edilizio, interior design, Direzione Lavori e gestione tecnico-economica della commessa.
+                        </p>
+                    </div>
+
+                    <!-- Ing. Marco Coppini -->
+                    <div class="pt-6 border-t border-hairline sm:border-t-0 sm:pt-0 space-y-3.5">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-[0.18em] text-subtle">Fondatore</span>
+                            <h3 class="text-lg font-medium text-ink mt-1">Ing. Marco Coppini</h3>
+                            <p class="text-xs text-muted mt-1">Ordine degli Ingegneri di Pistoia &mdash; Matr. A1146</p>
+                        </div>
+                        <p class="text-sm text-muted font-light leading-relaxed">
+                            Ingegneria strutturale, progettazione antisismica, consolidamenti su edifici esistenti, collaudi statici e direzione operativa delle strutture.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 5. CONTATTI & SEDE OPERATIVA ==================== -->
+    <section id="contatti" class="py-16 sm:py-24 md:py-32 border-b border-hairline">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-12">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 reveal">
+                
+                <!-- Colonna Sinistra: Recapiti e Mappa -->
+                <div class="lg:col-span-5 space-y-8 sm:space-y-10">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-[0.18em] text-subtle block mb-1.5">04 / Contatti</span>
+                        <h2 class="text-2xl sm:text-3xl font-light tracking-[-0.015em] text-ink">Sede Operativa e Recapiti</h2>
+                    </div>
+
+                    <div class="space-y-6 text-sm border-t border-hairline pt-6 sm:pt-8">
+                        <div>
+                            <span class="block text-[10px] uppercase tracking-[0.16em] text-subtle mb-1">Indirizzo Studio</span>
+                            <p class="text-ink font-medium">PROGETTO22</p>
+                            <p class="text-muted font-light">Vicolo dei Pedoni snc, 51100 Pistoia (PT)</p>
+                            <a href="https://maps.app.goo.gl/ZoLWyJPWngmHma9U8" target="_blank" rel="noopener noreferrer" class="inline-block text-xs text-ink border-b border-ink py-1 mt-2 hover:text-muted hover:border-muted transition-colors">
+                                Apri posizione su Google Maps &rarr;
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-1">
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-[0.16em] text-subtle mb-1">Telefono</span>
+                                <a href="tel:+3905731947940" class="inline-block py-0.5 text-ink hover:text-muted transition-colors font-mono">0573-1947940</a>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-[0.16em] text-subtle mb-1">Email</span>
+                                <a href="mailto:info@progetto22.com" class="inline-block py-0.5 text-ink hover:text-muted transition-colors break-all">info@progetto22.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mappa Minimalista in Scala di Grigi -->
+                    <div class="border border-hairline bg-surface">
+                        <iframe 
+                            title="Mappa sede PROGETTO22 Vicolo dei Pedoni Pistoia"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=10.9135%2C43.9312%2C10.9215%2C43.9352&amp;layer=mapnik&amp;marker=43.9332%2C10.9175" 
+                            class="w-full h-52 sm:h-56 grayscale contrast-100 opacity-85 block"
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Colonna Destra: Form di Contatto (font-size 16px per evitare auto-zoom su iOS Safari) -->
+                <div class="lg:col-span-7 pt-10 border-t border-hairline lg:pt-0 lg:border-t-0 lg:border-l lg:border-hairline lg:pl-16">
+                    <div class="mb-7 sm:mb-8">
+                        <span class="block text-[11px] uppercase tracking-[0.18em] text-subtle mb-1.5">Richiesta Informazioni</span>
+                        <p class="text-sm text-muted font-light">Compila il modulo per richiedere un incontro in studio o una consulenza tecnica.</p>
+                    </div>
+
+                    <form id="contact-form" action="https://formsubmit.co/info@progetto22.com" method="POST" class="space-y-6" novalidate>
+                        <!-- Parametri FormSubmit.co (nessuna registrazione richiesta) -->
+                        <input type="hidden" name="_subject" value="Nuova richiesta dal sito PROGETTO22">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="nome" class="block text-[10px] uppercase tracking-[0.16em] text-muted mb-2">Nome / Società *</label>
+                                <input type="text" id="nome" name="nome" required 
+                                    class="w-full py-2.5 px-0 bg-transparent border-b border-hairline rounded-none text-base text-ink placeholder:text-subtle/60 transition-colors"
+                                    placeholder="Nome e cognome">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-[10px] uppercase tracking-[0.16em] text-muted mb-2">Email *</label>
+                                <input type="email" id="email" name="email" required 
+                                    class="w-full py-2.5 px-0 bg-transparent border-b border-hairline rounded-none text-base text-ink placeholder:text-subtle/60 transition-colors"
+                                    placeholder="indirizzo@email.it">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="oggetto" class="block text-[10px] uppercase tracking-[0.16em] text-muted mb-2">Oggetto *</label>
+                            <input type="text" id="oggetto" name="oggetto" required 
+                                class="w-full py-2.5 px-0 bg-transparent border-b border-hairline rounded-none text-base text-ink placeholder:text-subtle/60 transition-colors"
+                                placeholder="Es. Progettazione / Strutture / CSP-CSE">
+                        </div>
+
+                        <div>
+                            <label for="messaggio" class="block text-[10px] uppercase tracking-[0.16em] text-muted mb-2">Messaggio *</label>
+                            <textarea id="messaggio" name="messaggio" rows="4" required 
+                                class="w-full py-2.5 px-0 bg-transparent border-b border-hairline rounded-none text-base text-ink placeholder:text-subtle/60 transition-colors resize-none"
+                                placeholder="Descrizione sintetica dell'intervento e comune di riferimento"></textarea>
+                        </div>
+
+                        <div class="flex items-start gap-3 pt-2">
+                            <input type="checkbox" id="privacy" name="privacy" required class="mt-1 accent-ink w-4 h-4 shrink-0">
+                            <label for="privacy" class="text-xs text-muted font-light leading-relaxed">
+                                Acconsento al trattamento dei dati personali secondo l'<button type="button" id="open-privacy-inline" class="underline text-ink hover:text-muted">Informativa sulla Privacy</button> (Reg. UE 2016/679) per dar seguito alla richiesta. *
+                            </label>
+                        </div>
+
+                        <!-- Feedback Invio -->
+                        <div id="form-feedback" class="hidden py-3.5 px-4 border text-xs leading-relaxed"></div>
+
+                        <div class="pt-2">
+                            <button type="submit" class="w-full sm:w-auto min-h-[48px] px-8 py-3.5 bg-ink text-white text-xs uppercase tracking-[0.16em] hover:bg-anthracite transition-colors">
+                                Invia Messaggio
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 6. FOOTER LEGALE COMPLETO ==================== -->
+    <footer class="py-12 sm:py-16 bg-white text-xs text-muted">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-12">
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 pb-8 sm:pb-12 border-b border-hairline">
+                
+                <!-- Colonna Brand & Sede -->
+                <div class="md:col-span-4 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-7 h-7 text-ink shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="0,0 32,0 14,44 0,44" fill="#111111"/>
+                            <polygon points="36,0 44,0 44,44 18,44" fill="#111111"/>
+                            <text x="23" y="39" fill="#FFFFFF" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="-0.5">22</text>
+                        </svg>
+                        <span class="text-ink font-medium tracking-[0.22em] uppercase">
+                            PROGET<span class="inline-block -skew-x-12 font-bold">T</span>O<span class="font-bold">22</span>
+                        </span>
+                    </div>
+                    <p class="font-light text-ink">PROGETTO22 &mdash; Vicolo dei Pedoni snc, 51100 Pistoia (PT)</p>
+                    <p class="font-light leading-relaxed">
+                        Tel. <a href="tel:+3905731947940" class="hover:text-ink font-mono">0573-1947940</a> &bull; 
+                        Email <a href="mailto:info@progetto22.com" class="hover:text-ink">info@progetto22.com</a>
+                    </p>
+                </div>
+
+                <!-- Colonna Dati Fiscali e Albi Professionali (Obbligatori ex Art. 35 DPR 633/72) -->
+                <div class="md:col-span-5 space-y-2.5 font-light leading-relaxed pt-6 border-t border-hairline md:pt-0 md:border-t-0">
+                    <p class="text-[10px] uppercase tracking-[0.16em] text-subtle">Iscrizioni agli Albi e Dati Fiscali</p>
+                    <p class="text-ink">Arch. Giorgio Pinelli &mdash; P.IVA 06437430488<br class="sm:hidden"><span class="hidden sm:inline"> &mdash; </span>Ordine Architetti Firenze Matr. A8289</p>
+                    <p class="text-ink">Ing. Marco Coppini &mdash; P.IVA 01851430478<br class="sm:hidden"><span class="hidden sm:inline"> &mdash; </span>Ordine Ingegneri Pistoia Matr. A1146</p>
+                </div>
+
+                <!-- Colonna Note Legali -->
+                <div class="md:col-span-3 md:text-right space-y-2.5 font-light pt-6 border-t border-hairline md:pt-0 md:border-t-0">
+                    <p class="text-[10px] uppercase tracking-[0.16em] text-subtle">Informative</p>
+                    <div>
+                        <button type="button" id="open-privacy-footer" class="py-1 underline hover:text-ink transition-colors">
+                            Privacy &amp; Cookie Policy
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-subtle">&copy; <span id="current-year"></span> PROGETTO22. Tutti i diritti riservati.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- ==================== MODALE PRIVACY & COOKIE POLICY ==================== -->
+    <div id="legal-modal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="Informativa Privacy e Cookie Policy">
+        <div class="bg-white border border-hairline max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-10">
+            <div class="flex items-center justify-between pb-4 mb-6 border-b border-hairline">
+                <h3 class="text-lg font-normal text-ink">Informativa Privacy &amp; Cookie Policy</h3>
+                <button type="button" id="close-legal-modal" class="text-xs uppercase tracking-[0.14em] text-muted hover:text-ink">
+                    Chiudi &times;
+                </button>
+            </div>
+            <div class="space-y-4 text-xs text-muted font-light leading-relaxed">
+                <p><strong class="text-ink font-medium">1. Titolari del Trattamento:</strong> Arch. Giorgio Pinelli (P.IVA 06437430488) e Ing. Marco Coppini (P.IVA 01851430478) &mdash; PROGETTO22, con sede in Vicolo dei Pedoni snc, 51100 Pistoia (PT). Email: <span class="text-ink">info@progetto22.com</span> &mdash; Tel. <span class="text-ink">0573-1947940</span>.</p>
+                <p><strong class="text-ink font-medium">2. Finalità e Base Giuridica:</strong> I dati personali conferiti volontariamente tramite il modulo di contatto o tramite posta elettronica sono trattati esclusivamente per rispondere alle richieste di informazioni o consulenza professionale ai sensi dell'art. 6, par. 1, lett. b) del Regolamento (UE) 2016/679 (GDPR).</p>
+                <p><strong class="text-ink font-medium">3. Conservazione e Comunicazione:</strong> I dati non vengono ceduti a terzi né diffusi, e sono conservati per il tempo strettamente necessario all'evasione della richiesta e agli eventuali adempimenti di legge.</p>
+                <p><strong class="text-ink font-medium">4. Cookie Policy:</strong> Questo sito utilizza esclusivamente risorse tecniche necessarie alla corretta visualizzazione delle pagine e non impiega cookie di profilazione commerciale.</p>
+                <p><strong class="text-ink font-medium">5. Diritti dell'Interessato:</strong> In ogni momento è possibile esercitare i diritti di accesso, rettifica o cancellazione dei dati (artt. 15-22 GDPR) scrivendo a <span class="text-ink">info@progetto22.com</span>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LOGICA JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Anno corrente nel footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Menu Mobile Full-Screen Overlay
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+            const mobileMenuClose = document.getElementById('mobile-menu-close');
+
+            function openMobileMenu() {
+                mobileMenuOverlay.classList.remove('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMobileMenu() {
+                mobileMenuOverlay.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+
+            mobileMenuBtn.addEventListener('click', openMobileMenu);
+            mobileMenuClose.addEventListener('click', closeMobileMenu);
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+
+            // Elenco Progetti in ordine decrescente per anno (2026 - 2012)
+            // Struttura uniforme: title (intervento), location (località + provincia per esteso se non capoluogo), year (anno)
+            const projectsData = [
+                {
+                    id: '01',
+                    title: 'VILLA GM',
+                    location: 'Monsummano Terme (Pistoia)',
+                    year: '2026',
+                    isPlaceholder: false,
+                    img1: 'IMG_5367.jpg',
+                    img2: 'IMG_5871.jpg'
+                },
+                {
+                    id: '02',
+                    title: 'RIQUALIFICAZIONE STORICA',
+                    location: 'Borgo San Lorenzo (Firenze)',
+                    year: '2026',
+                    isPlaceholder: false,
+                    img1: 'Villa toscana al tramonto.png',
+                    img2: 'ChatGPT Image 31 lug 2026, 16_12_34.png'
+                },
+                {
+                    id: '03',
+                    title: 'SISTEMAZIONI ESTERNE',
+                    location: 'Barberino di Mugello (Firenze)',
+                    year: '2026',
+                    isPlaceholder: false,
+                    img1: 'GIULIANI 3.jpg',
+                    img2: 'GIULIANI 1.jpg'
+                },
+                {
+                    id: '04',
+                    title: 'SUPPORTO TECNICO DI CANTIERE',
+                    location: 'Donoratico (Livorno)',
+                    year: '2025',
+                    isPlaceholder: false,
+                    img1: '20250207_143825 (1).jpg',
+                    img2: '20250324_150149 (1).jpg'
+                },
+                {
+                    id: '05',
+                    title: 'SISTEMAZIONE MOVIMENTO FRANOSO',
+                    location: 'Carmignano (Prato)',
+                    year: '2025',
+                    isPlaceholder: false,
+                    img1: 'IMG_4231.jpg',
+                    img2: 'IMG_4096.jpg'
+                },
+                {
+                    id: '06',
+                    title: 'INDUSTRIA 5.0 — DIREZIONE TECNICA DI CANTIERE',
+                    location: 'Montespertoli (Firenze)',
+                    year: '2025',
+                    isPlaceholder: false,
+                    img1: '20251127_124806.jpg',
+                    img2: '20250924_102710.jpg'
+                },
+                {
+                    id: '07',
+                    title: 'SUPPORTO TECNICO DI CANTIERE',
+                    location: 'Waterfront di Levante — Genova',
+                    year: '2024',
+                    isPlaceholder: false,
+                    img1: '20240809_094614 (1).jpg',
+                    img2: '20240814_164358 (1).jpg'
+                },
+                {
+                    id: '08',
+                    title: 'CASA MG',
+                    location: 'Pistoia',
+                    year: '2024',
+                    isPlaceholder: false,
+                    img1: 'GIORGIO-2.jpg',
+                    img2: 'GIORGIO-11.jpg'
+                },
+                {
+                    id: '09',
+                    title: 'RESTAURO EX CHIESA',
+                    location: 'Barberino di Mugello (Firenze)',
+                    year: '2023',
+                    isPlaceholder: false,
+                    img1: '20240216_110150 (1).jpg',
+                    img2: '20240716_144530 copy (1).jpg'
+                },
+                {
+                    id: '10',
+                    title: 'CASA CG',
+                    location: 'Barberino di Mugello (Firenze)',
+                    year: '2023',
+                    isPlaceholder: false,
+                    img1: '2.jpg',
+                    img2: '3.jpg'
+                },
+                {
+                    id: '11',
+                    title: 'CASA FF',
+                    location: 'Abetone (Pistoia)',
+                    year: '2023',
+                    isPlaceholder: false,
+                    img1: '20230807_152821.jpg',
+                    img2: '20230904_155427.jpg'
+                },
+                {
+                    id: '12',
+                    title: 'VILLETTA BC',
+                    location: 'Piteglio (Pistoia)',
+                    year: '2022',
+                    isPlaceholder: false,
+                    img1: 'st 2.jpeg',
+                    img2: 'st 1.jpeg'
+                },
+                {
+                    id: '13',
+                    title: 'NUOVA COPERTURA VILLA',
+                    location: 'Montecatini Terme (Pistoia)',
+                    year: '2022',
+                    isPlaceholder: false,
+                    img1: 'IMG_7688.jpg',
+                    img2: 'IMG_7689.jpg'
+                },
+                {
+                    id: '14',
+                    title: 'CASA VV',
+                    location: 'Scandicci (Firenze)',
+                    year: '2022',
+                    isPlaceholder: false,
+                    img1: 'IMG_20220401_175137.jpg',
+                    img2: 'IMG_20220401_175312.jpg'
+                },
+                {
+                    id: '15',
+                    title: 'DIREZIONE LAVORI',
+                    location: 'Paganico (Grosseto)',
+                    year: '2022',
+                    isPlaceholder: false,
+                    img1: '20231012_160716.jpg',
+                    img2: '20231012_160802.jpg'
+                },
+                {
+                    id: '16',
+                    title: 'CASA CM',
+                    location: 'Montale (Pistoia)',
+                    year: '2020',
+                    isPlaceholder: false,
+                    img1: 'Cucina elegante con tavolo da colazione (1).jpg',
+                    img2: 'Cucina di lusso con vista sul giardino (1).jpg'
+                },
+                {
+                    id: '17',
+                    title: 'ATELIER FINI',
+                    location: 'Barberino di Mugello (Firenze)',
+                    year: '2020',
+                    isPlaceholder: false,
+                    img1: 'APPARTAMENTO FINI.jpeg',
+                    img2: 'IMG_20210615_121212.jpg'
+                },
+                {
+                    id: '18',
+                    title: 'CORNELIANI CONCEPT STORE',
+                    location: 'Milano',
+                    year: '2020',
+                    isPlaceholder: false,
+                    img1: '7_View02_Post.jpg',
+                    img2: '7_View07_Post.jpg'
+                },
+                {
+                    id: '19',
+                    title: 'PALESTRA ZONA 18',
+                    location: 'Pistoia',
+                    year: '2019',
+                    isPlaceholder: false,
+                    img1: 'WhatsApp Image 2020-06-11 at 00.32.26 (1).jpeg',
+                    img2: 'WhatsApp Image 2020-06-11 at 00.32.25 (1).jpeg'
+                },
+                {
+                    id: '20',
+                    title: 'CONCEPT STORE DUBAI',
+                    location: 'Dubai',
+                    year: '2019',
+                    isPlaceholder: false,
+                    img1: '1.jpg',
+                    img2: '2_2.jpg'
+                },
+                {
+                    id: '21',
+                    title: 'CONCEPT STORE ICONS',
+                    location: 'Milano',
+                    year: '2019',
+                    isPlaceholder: false,
+                    img1: 'Icons 03 - Interior view.jpg',
+                    img2: 'Icons 04 - Interior view.jpg'
+                },
+                {
+                    id: '22',
+                    title: 'CASA AG',
+                    location: 'Pistoia',
+                    year: '2018',
+                    isPlaceholder: false,
+                    img1: 'casa ag 1 (1).jpg',
+                    img2: 'casa ag 2 (1).jpg'
+                },
+                {
+                    id: '23',
+                    title: 'CASA GF',
+                    location: 'Pistoia',
+                    year: '2017',
+                    isPlaceholder: false,
+                    img1: 'IMG_20190329_121647.jpg',
+                    img2: 'IMG_20190329_121838.jpg'
+                },
+                {
+                    id: '24',
+                    title: "HOTEL L'OROLOGIO — FURNITURE DESIGN",
+                    location: 'Venezia',
+                    year: '2015',
+                    isPlaceholder: false,
+                    img1: 'l\'o 5.jpg',
+                    img2: 'l\'o 6.jpg'
+                },
+                {
+                    id: '25',
+                    title: "HOTEL L'OROLOGIO — FURNITURE DESIGN",
+                    location: 'Firenze',
+                    year: '2012',
+                    isPlaceholder: false,
+                    img1: 'l\'o 3.jpg',
+                    img2: 'l\'o 4.jpg'
+                }
+            ];
+
+            const projectsGrid = document.getElementById('projects-grid');
+
+            projectsData.forEach((project) => {
+                const article = document.createElement('article');
+                article.className = 'project-card group cursor-pointer select-none reveal';
+                const captionHTML = `
+                    <div class="pt-3.5 pb-3 border-b border-hairline">
+                        <div class="flex items-baseline justify-between gap-4">
+                            <h3 class="text-sm font-normal tracking-[0.02em] text-ink">${project.title}</h3>
+                            <span class="text-xs font-mono text-subtle shrink-0">${project.year}</span>
+                        </div>
+                        <p class="text-xs text-muted font-light mt-1">${project.location}</p>
+                    </div>
+                `;
+
+                if (project.isPlaceholder) {
+                    // Spazio progetto fittizio predisposto per Foto 1 (fissa) + Foto 2 (hover / tap)
+                    article.innerHTML = `
+                        <div class="relative aspect-[4/3] w-full bg-surface border border-hairline overflow-hidden">
+                            <!-- Stato 1: Foto Fissa -->
+                            <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-surface">
+                                <div class="w-10 h-px bg-hairline mb-3.5"></div>
+                                <span class="text-[11px] font-mono uppercase tracking-[0.2em] text-subtle">Slot ${project.id}</span>
+                                <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-subtle/75 mt-1.5">Foto 1 (Fissa) / Vista 2</span>
+                                <div class="w-10 h-px bg-hairline mt-3.5"></div>
+                            </div>
+                            <!-- Stato 2: Anteprima Hover / Tap -->
+                            <div class="img-secondary absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#F2F2F2]">
+                                <div class="w-10 h-px bg-ink/30 mb-3.5"></div>
+                                <span class="text-[11px] font-mono uppercase tracking-[0.2em] text-ink">Slot ${project.id} &mdash; Vista 2</span>
+                                <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-muted mt-1.5">Seconda immagine</span>
+                                <div class="w-10 h-px bg-ink/30 mt-3.5"></div>
+                            </div>
+                            <!-- Indicatore tattile discreto su smartphone/tablet -->
+                            <span class="photo-badge md:hidden absolute bottom-2.5 right-2.5 px-2 py-0.5 bg-white/90 border border-hairline text-[10px] font-mono text-ink pointer-events-none">
+                                1 / 2
+                            </span>
+                        </div>
+                        ${captionHTML}
+                    `;
+                } else {
+                    // Progetto reale con 2 immagini (Foto 1 fissa + Foto 2 al passaggio del cursore o tap)
+                    article.innerHTML = `
+                        <div class="relative aspect-[4/3] w-full bg-surface border border-hairline overflow-hidden">
+                            <!-- Foto 1 (Fissa) -->
+                            <img 
+                                src="${project.img1}" 
+                                alt="${project.title} — Vista 1" 
+                                class="w-full h-full object-cover"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                            >
+                            <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-surface">
+                                <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-ink">${project.title} &mdash; Vista 1</span>
+                                <code class="text-[10px] font-mono text-subtle mt-2 break-all">${project.img1}</code>
+                            </div>
+
+                            <!-- Foto 2 (Appare al passaggio del cursore o al tap su mobile) -->
+                            <div class="img-secondary absolute inset-0 w-full h-full bg-surface">
+                                <img 
+                                    src="${project.img2}" 
+                                    alt="${project.title} — Vista 2" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                >
+                                <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#F2F2F2]">
+                                    <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-ink">${project.title} &mdash; Vista 2</span>
+                                    <code class="text-[10px] font-mono text-muted mt-2 break-all">${project.img2}</code>
+                                </div>
+                            </div>
+
+                            <!-- Indicatore tattile discreto su smartphone/tablet -->
+                            <span class="photo-badge md:hidden absolute bottom-2.5 right-2.5 px-2 py-0.5 bg-white/90 border border-hairline text-[10px] font-mono text-ink pointer-events-none">
+                                1 / 2
+                            </span>
+                        </div>
+                        ${captionHTML}
+                    `;
+                }
+
+                // Supporto touch su smartphone/tablet per alternare Foto 1 e Foto 2 al tap
+                article.addEventListener('click', () => {
+                    const isTapped = article.classList.toggle('is-tapped');
+                    const badge = article.querySelector('.photo-badge');
+                    if (badge) {
+                        badge.textContent = isTapped ? '2 / 2' : '1 / 2';
+                    }
+                });
+
+                projectsGrid.appendChild(article);
+            });
+
+            // Modale Privacy
+            const legalModal = document.getElementById('legal-modal');
+            ['open-privacy-inline', 'open-privacy-footer'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('click', () => {
+                        legalModal.classList.remove('hidden');
+                        document.body.style.overflow = 'hidden';
+                    });
+                }
+            });
+
+            function closeLegalModal() {
+                legalModal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+
+            document.getElementById('close-legal-modal').addEventListener('click', closeLegalModal);
+            legalModal.addEventListener('click', (e) => {
+                if (e.target === legalModal) closeLegalModal();
+            });
+
+            // Chiusura modale e menu mobile con ESC
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeLegalModal();
+                    closeMobileMenu();
+                }
+            });
+
+            // Gestione Form di Contatto (FormSubmit.co + Fallback Locale)
+            const contactForm = document.getElementById('contact-form');
+            const formFeedback = document.getElementById('form-feedback');
+
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const nome = document.getElementById('nome').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const oggetto = document.getElementById('oggetto').value.trim();
+                const messaggio = document.getElementById('messaggio').value.trim();
+                const privacy = document.getElementById('privacy').checked;
+
+                formFeedback.classList.remove('hidden', 'border-ink', 'text-ink', 'bg-surface', 'border-red-600', 'text-red-700');
+
+                if (!nome || !email || !oggetto || !messaggio || !privacy) {
+                    formFeedback.classList.add('border-red-600', 'text-red-700');
+                    formFeedback.textContent = 'Compila tutti i campi obbligatori (*) e accetta l\'informativa sulla privacy per inviare il messaggio.';
+                    return;
+                }
+
+                // Se aperto in locale (file://) apre il client di posta predefinito
+                if (window.location.protocol === 'file:') {
+                    const mailtoSubject = encodeURIComponent(`[Sito PROGETTO22] ${oggetto}`);
+                    const mailtoBody = encodeURIComponent(`Nome / Società: ${nome}\nEmail: ${email}\n\nMessaggio:\n${messaggio}`);
+                    window.location.href = `mailto:info@progetto22.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+                    formFeedback.classList.add('border-ink', 'text-ink', 'bg-surface');
+                    formFeedback.textContent = 'Apertura del programma di posta in corso verso info@progetto22.com...';
+                    return;
+                }
+
+                const submitBtn = contactForm.querySelector('button[type="submit"]');
+                const originalBtnText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Invio in corso...';
+
+                try {
+                    const response = await fetch('https://formsubmit.co/ajax/info@progetto22.com', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            _subject: `[Sito PROGETTO22] ${oggetto}`,
+                            _template: 'table',
+                            Nome_o_Societa: nome,
+                            Email_Mittente: email,
+                            Oggetto: oggetto,
+                            Messaggio: messaggio
+                        })
+                    });
+
+                    if (!response.ok) throw new Error('Errore invio');
+
+                    formFeedback.classList.add('border-ink', 'text-ink', 'bg-surface');
+                    formFeedback.textContent = `Richiesta inviata correttamente. Grazie ${nome}, PROGETTO22 risponderà al più presto all'indirizzo ${email}.`;
+                    contactForm.reset();
+                } catch (error) {
+                    formFeedback.classList.add('border-red-600', 'text-red-700');
+                    formFeedback.textContent = 'Si è verificato un problema nell\'invio. Puoi scriverci direttamente a info@progetto22.com.';
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalBtnText;
+                }
+            });
+
+            // Animazione Reveal allo scorrimento
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        });
+    </script>
+</body>
+</html>
