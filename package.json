@@ -1,0 +1,17 @@
+{
+  "name": "sito-progetto22",
+  "version": "1.0.0",
+  "description": "PROGETTO22 — Architettura e Ingegneria | Pistoia",
+  "private": true,
+  "scripts": {
+    "postinstall": "echo 'Dependencies installed successfully'"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  },
+  "keywords": [
+    "architecture",
+    "engineering"
+  ],
+  "author": "PROGETTO22"
+}
