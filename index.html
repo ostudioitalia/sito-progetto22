@@ -14,7 +14,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Configurazione Tailwind Minimalista ispirata a zpstudio.it -->
+    <!-- Configurazione Tailwind con Variabili CSS Dinamiche (Sfondo Invertito / Originale Chiaro) -->
     <script>
         tailwind.config = {
             theme: {
@@ -23,12 +23,13 @@
                         sans: ['"Inter"', 'Helvetica Neue', 'Arial', 'sans-serif'],
                     },
                     colors: {
-                        ink: '#111111',
-                        anthracite: '#2B2B2B',
-                        muted: '#666666',
-                        subtle: '#999999',
-                        hairline: '#E2E2E2',
-                        surface: '#FAFAFA'
+                        paper: 'var(--color-paper)',
+                        ink: 'var(--color-ink)',
+                        anthracite: 'var(--color-anthracite)',
+                        muted: 'var(--color-muted)',
+                        subtle: 'var(--color-subtle)',
+                        hairline: 'var(--color-hairline)',
+                        surface: 'var(--color-surface)'
                     }
                 }
             }
@@ -36,12 +37,49 @@
     </script>
 
     <style>
+        /* Tema Scuro Architettonico (Sfondo Invertito - Attivo di default per questa prova) */
+        :root {
+            --color-paper: #0F0F0F;
+            --color-ink: #F4F4F2;
+            --color-anthracite: #D6D6D2;
+            --color-muted: #A3A3A0;
+            --color-subtle: #6E6E6B;
+            --color-hairline: #262626;
+            --color-surface: #171717;
+            --header-bg: rgba(15, 15, 15, 0.94);
+            --map-filter: invert(92%) hue-rotate(180deg) grayscale(100%) contrast(95%);
+        }
+
+        /* Tema Originale Chiaro (Ripristinabile istantaneamente con il pulsante in alto) */
+        html.theme-light {
+            --color-paper: #FFFFFF;
+            --color-ink: #111111;
+            --color-anthracite: #2B2B2B;
+            --color-muted: #666666;
+            --color-subtle: #999999;
+            --color-hairline: #E2E2E2;
+            --color-surface: #FAFAFA;
+            --header-bg: rgba(255, 255, 255, 0.95);
+            --map-filter: grayscale(100%) contrast(100%);
+        }
+
         html, body {
             max-width: 100%;
             overflow-x: hidden;
-            background-color: #FFFFFF;
-            color: #111111;
+            background-color: var(--color-paper);
+            color: var(--color-ink);
             -webkit-font-smoothing: antialiased;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        .site-header {
+            background-color: var(--header-bg);
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+
+        .map-theme-filter {
+            filter: var(--map-filter);
+            transition: filter 0.35s ease;
         }
 
         /* Rivelazione discreta allo scorrimento */
@@ -58,7 +96,7 @@
         /* Focus input minimale */
         input:focus, textarea:focus, select:focus {
             outline: none;
-            border-color: #111111;
+            border-color: var(--color-ink);
         }
 
         /* Transizione fluida tra Foto 1 (fissa) e Foto 2 (hover su desktop / tap su mobile) */
@@ -76,17 +114,17 @@
         }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-ink selection:text-white">
+<body class="font-sans antialiased selection:bg-ink selection:text-paper">
 
     <!-- ==================== HEADER FISSO MINIMALE ==================== -->
-    <header class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-sm border-b border-hairline">
+    <header class="site-header fixed top-0 left-0 right-0 z-40 backdrop-blur-sm border-b border-hairline">
         <div class="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-12 h-[68px] md:h-20 flex items-center justify-between gap-3">
-            <!-- Logo SVG PROGETTO22 (Scalabile su schermi da 360px) -->
+            <!-- Logo SVG PROGETTO22 (Adattivo Chiaro/Scuro) -->
             <a href="#" class="flex items-center gap-2.5 sm:gap-3.5 group min-w-0" aria-label="PROGETTO22 Home">
                 <svg class="w-8 h-8 sm:w-9 sm:h-9 text-ink shrink-0 transition-transform duration-300 group-hover:scale-[1.03]" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <polygon points="0,0 32,0 14,44 0,44" fill="#111111"/>
-                    <polygon points="36,0 44,0 44,44 18,44" fill="#111111"/>
-                    <text x="23" y="39" fill="#FFFFFF" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="-0.5">22</text>
+                    <polygon points="0,0 32,0 14,44 0,44" fill="currentColor"/>
+                    <polygon points="36,0 44,0 44,44 18,44" fill="currentColor"/>
+                    <text x="23" y="39" fill="var(--color-paper)" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="-0.5">22</text>
                 </svg>
                 <div class="flex flex-col leading-none truncate">
                     <span class="text-xs sm:text-sm font-medium tracking-[0.18em] sm:tracking-[0.22em] uppercase text-ink">
@@ -96,27 +134,42 @@
                 </div>
             </a>
 
-            <!-- Navigazione Desktop -->
-            <nav class="hidden md:flex items-center gap-10 text-xs tracking-[0.14em] uppercase text-muted">
-                <a href="#progetti" class="hover:text-ink transition-colors">Progetti</a>
-                <a href="#servizi" class="hover:text-ink transition-colors">Servizi</a>
-                <a href="#studio" class="hover:text-ink transition-colors">Studio</a>
-                <a href="#contatti" class="hover:text-ink transition-colors">Contatti</a>
-            </nav>
+            <!-- Navigazione Desktop + Selettore Contrasto -->
+            <div class="hidden md:flex items-center gap-8 lg:gap-10">
+                <nav class="flex items-center gap-8 lg:gap-10 text-xs tracking-[0.14em] uppercase text-muted">
+                    <a href="#progetti" class="hover:text-ink transition-colors">Progetti</a>
+                    <a href="#servizi" class="hover:text-ink transition-colors">Servizi</a>
+                    <a href="#studio" class="hover:text-ink transition-colors">Studio</a>
+                    <a href="#contatti" class="hover:text-ink transition-colors">Contatti</a>
+                </nav>
 
-            <!-- Toggle Menu Mobile (Target tattile >= 44px) -->
-            <button id="mobile-menu-btn" type="button" aria-label="Apri menu di navigazione" aria-expanded="false" class="md:hidden inline-flex items-center justify-center gap-2 min-h-[44px] px-3 -mr-2 text-[11px] uppercase tracking-[0.16em] text-ink shrink-0">
-                <span>Menu</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <line x1="3" y1="8" x2="21" y2="8"/>
-                    <line x1="3" y1="16" x2="21" y2="16"/>
-                </svg>
-            </button>
+                <!-- Interruttore Prova Contrasto / Ripristino Sfondo Bianco -->
+                <button type="button" id="theme-toggle-desktop" class="inline-flex items-center gap-2 px-3 py-1.5 border border-hairline text-[10px] font-mono uppercase tracking-[0.14em] text-ink hover:border-ink transition-colors" title="Alterna tra sfondo scuro invertito e versione originale chiara">
+                    <span class="w-2 h-2 rounded-full bg-ink inline-block"></span>
+                    <span id="theme-toggle-label-desktop">Ripristina Chiaro</span>
+                </button>
+            </div>
+
+            <!-- Controlli Mobile: Toggle Contrasto + Menu -->
+            <div class="flex md:hidden items-center gap-1.5 shrink-0">
+                <button type="button" id="theme-toggle-mobile" class="inline-flex items-center gap-1.5 min-h-[38px] px-2.5 border border-hairline text-[10px] font-mono uppercase tracking-[0.12em] text-ink">
+                    <span class="w-1.5 h-1.5 rounded-full bg-ink inline-block"></span>
+                    <span id="theme-toggle-label-mobile">Chiaro</span>
+                </button>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Apri menu di navigazione" aria-expanded="false" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-2.5 -mr-2 text-[11px] uppercase tracking-[0.16em] text-ink shrink-0">
+                    <span>Menu</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <line x1="3" y1="8" x2="21" y2="8"/>
+                        <line x1="3" y1="16" x2="21" y2="16"/>
+                    </svg>
+                </button>
+            </div>
         </div>
     </header>
 
     <!-- Overlay Menu Mobile Full-Screen -->
-    <div id="mobile-menu-overlay" class="fixed inset-0 z-50 hidden md:hidden bg-white flex flex-col justify-between px-5 sm:px-8 py-5" role="dialog" aria-modal="true" aria-label="Menu di navigazione">
+    <div id="mobile-menu-overlay" class="fixed inset-0 z-50 hidden md:hidden bg-paper flex flex-col justify-between px-5 sm:px-8 py-5" role="dialog" aria-modal="true" aria-label="Menu di navigazione">
         <!-- Intestazione Overlay -->
         <div class="flex items-center justify-between h-[48px] border-b border-hairline pb-4">
             <span class="text-[11px] uppercase tracking-[0.2em] text-subtle">Navigazione</span>
@@ -229,7 +282,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-hairline reveal">
                 
                 <!-- 01 -->
-                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline flex flex-col justify-between space-y-5 sm:space-y-6">
+                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline bg-surface/40 flex flex-col justify-between space-y-5 sm:space-y-6">
                     <span class="text-xs font-mono text-subtle">01.</span>
                     <div class="space-y-2.5 sm:space-y-3">
                         <h3 class="text-base sm:text-lg font-normal text-ink leading-snug">Progettazione Architettonica ed Esecutiva</h3>
@@ -240,7 +293,7 @@
                 </div>
 
                 <!-- 02 -->
-                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline flex flex-col justify-between space-y-5 sm:space-y-6">
+                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline bg-surface/40 flex flex-col justify-between space-y-5 sm:space-y-6">
                     <span class="text-xs font-mono text-subtle">02.</span>
                     <div class="space-y-2.5 sm:space-y-3">
                         <h3 class="text-base sm:text-lg font-normal text-ink leading-snug">Ingegneria Strutturale e Direzione Lavori</h3>
@@ -251,7 +304,7 @@
                 </div>
 
                 <!-- 03 -->
-                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline flex flex-col justify-between space-y-5 sm:space-y-6">
+                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline bg-surface/40 flex flex-col justify-between space-y-5 sm:space-y-6">
                     <span class="text-xs font-mono text-subtle">03.</span>
                     <div class="space-y-2.5 sm:space-y-3">
                         <h3 class="text-base sm:text-lg font-normal text-ink leading-snug">Project &amp; Construction Management</h3>
@@ -261,8 +314,8 @@
                     </div>
                 </div>
 
-                <!-- 04 (Sicurezza senza attribuzione nominativa) -->
-                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline flex flex-col justify-between space-y-5 sm:space-y-6">
+                <!-- 04 -->
+                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline bg-surface/40 flex flex-col justify-between space-y-5 sm:space-y-6">
                     <span class="text-xs font-mono text-subtle">04.</span>
                     <div class="space-y-2.5 sm:space-y-3">
                         <h3 class="text-base sm:text-lg font-normal text-ink leading-snug">Sicurezza nei Cantieri (CSP / CSE, PSC, POS e PiMUS)</h3>
@@ -273,7 +326,7 @@
                 </div>
 
                 <!-- 05 -->
-                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline flex flex-col justify-between space-y-5 sm:space-y-6">
+                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline bg-surface/40 flex flex-col justify-between space-y-5 sm:space-y-6">
                     <span class="text-xs font-mono text-subtle">05.</span>
                     <div class="space-y-2.5 sm:space-y-3">
                         <h3 class="text-base sm:text-lg font-normal text-ink leading-snug">Ristrutturazioni, Restauro e Recupero Edilizio</h3>
@@ -284,7 +337,7 @@
                 </div>
 
                 <!-- 06 -->
-                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline flex flex-col justify-between space-y-5 sm:space-y-6">
+                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline bg-surface/40 flex flex-col justify-between space-y-5 sm:space-y-6">
                     <span class="text-xs font-mono text-subtle">06.</span>
                     <div class="space-y-2.5 sm:space-y-3">
                         <h3 class="text-base sm:text-lg font-normal text-ink leading-snug">Due Diligence Tecnica, Urbanistica e Catastale</h3>
@@ -295,7 +348,7 @@
                 </div>
 
                 <!-- 07 -->
-                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline flex flex-col justify-between space-y-5 sm:space-y-6">
+                <div class="p-6 sm:p-8 md:p-10 border-r border-b border-hairline bg-surface/40 flex flex-col justify-between space-y-5 sm:space-y-6">
                     <span class="text-xs font-mono text-subtle">07.</span>
                     <div class="space-y-2.5 sm:space-y-3">
                         <h3 class="text-base sm:text-lg font-normal text-ink leading-snug">Catasto, Rilievi Topografici e Pratiche DOCFA</h3>
@@ -470,7 +523,7 @@
                         </div>
                     </div>
 
-                    <!-- Mappe Minimaliste delle Due Sedi in Scala di Grigi -->
+                    <!-- Mappe Minimaliste delle Due Sedi -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <!-- Mappa 1: Pistoia -->
                         <div class="border border-hairline bg-surface">
@@ -481,7 +534,7 @@
                             <iframe 
                                 title="Mappa sede PROGETTO22 Vicolo dei Pedoni Pistoia"
                                 src="https://www.openstreetmap.org/export/embed.html?bbox=10.9135%2C43.9312%2C10.9215%2C43.9352&amp;layer=mapnik&amp;marker=43.9332%2C10.9175" 
-                                class="w-full h-44 sm:h-48 grayscale contrast-100 opacity-85 block"
+                                class="w-full h-44 sm:h-48 map-theme-filter opacity-90 block"
                                 loading="lazy">
                             </iframe>
                         </div>
@@ -495,7 +548,7 @@
                             <iframe 
                                 title="Mappa sede PROGETTO22 Corso Bartolomeo Corsini 41 Barberino di Mugello"
                                 src="https://www.openstreetmap.org/export/embed.html?bbox=11.2335%2C44.0005%2C11.2425%2C44.0045&amp;layer=mapnik&amp;marker=44.0025%2C11.2380" 
-                                class="w-full h-44 sm:h-48 grayscale contrast-100 opacity-85 block"
+                                class="w-full h-44 sm:h-48 map-theme-filter opacity-90 block"
                                 loading="lazy">
                             </iframe>
                         </div>
@@ -555,7 +608,7 @@
                         <div id="form-feedback" class="hidden py-3.5 px-4 border text-xs leading-relaxed"></div>
 
                         <div class="pt-2">
-                            <button type="submit" class="w-full sm:w-auto min-h-[48px] px-8 py-3.5 bg-ink text-white text-xs uppercase tracking-[0.16em] hover:bg-anthracite transition-colors">
+                            <button type="submit" class="w-full sm:w-auto min-h-[48px] px-8 py-3.5 bg-ink text-paper text-xs uppercase tracking-[0.16em] hover:opacity-85 transition-opacity">
                                 Invia Messaggio
                             </button>
                         </div>
@@ -568,7 +621,7 @@
     </section>
 
     <!-- ==================== 6. FOOTER LEGALE COMPLETO ==================== -->
-    <footer class="py-12 sm:py-16 bg-white text-xs text-muted">
+    <footer class="py-12 sm:py-16 bg-paper text-xs text-muted">
         <div class="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-12">
             
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 pb-8 sm:pb-12 border-b border-hairline">
@@ -577,9 +630,9 @@
                 <div class="md:col-span-4 space-y-3">
                     <div class="flex items-center gap-3">
                         <svg class="w-7 h-7 text-ink shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <polygon points="0,0 32,0 14,44 0,44" fill="#111111"/>
-                            <polygon points="36,0 44,0 44,44 18,44" fill="#111111"/>
-                            <text x="23" y="39" fill="#FFFFFF" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="-0.5">22</text>
+                            <polygon points="0,0 32,0 14,44 0,44" fill="currentColor"/>
+                            <polygon points="36,0 44,0 44,44 18,44" fill="currentColor"/>
+                            <text x="23" y="39" fill="var(--color-paper)" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="-0.5">22</text>
                         </svg>
                         <span class="text-ink font-medium tracking-[0.22em] uppercase">
                             PROGET<span class="inline-block -skew-x-12 font-bold">T</span>O<span class="font-bold">22</span>
@@ -617,8 +670,8 @@
     </footer>
 
     <!-- ==================== MODALE PRIVACY & COOKIE POLICY ==================== -->
-    <div id="legal-modal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="Informativa Privacy e Cookie Policy">
-        <div class="bg-white border border-hairline max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-10">
+    <div id="legal-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="Informativa Privacy e Cookie Policy">
+        <div class="bg-paper border border-hairline max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-10">
             <div class="flex items-center justify-between pb-4 mb-6 border-b border-hairline">
                 <h3 class="text-lg font-normal text-ink">Informativa Privacy &amp; Cookie Policy</h3>
                 <button type="button" id="close-legal-modal" class="text-xs uppercase tracking-[0.14em] text-muted hover:text-ink">
@@ -640,6 +693,27 @@
         document.addEventListener('DOMContentLoaded', () => {
             // Anno corrente nel footer
             document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Gestione Prova Sfondo Invertito / Ripristino Sfondo Bianco Originale
+            const htmlRoot = document.documentElement;
+            const toggleDesktop = document.getElementById('theme-toggle-desktop');
+            const toggleMobile = document.getElementById('theme-toggle-mobile');
+            const labelDesktop = document.getElementById('theme-toggle-label-desktop');
+            const labelMobile = document.getElementById('theme-toggle-label-mobile');
+
+            function updateThemeLabels() {
+                const isLight = htmlRoot.classList.contains('theme-light');
+                if (labelDesktop) labelDesktop.textContent = isLight ? 'Prova Sfondo Scuro' : 'Ripristina Chiaro';
+                if (labelMobile) labelMobile.textContent = isLight ? 'Scuro' : 'Chiaro';
+            }
+
+            function toggleTheme() {
+                htmlRoot.classList.toggle('theme-light');
+                updateThemeLabels();
+            }
+
+            if (toggleDesktop) toggleDesktop.addEventListener('click', toggleTheme);
+            if (toggleMobile) toggleMobile.addEventListener('click', toggleTheme);
 
             // Menu Mobile Full-Screen Overlay
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -665,7 +739,6 @@
             });
 
             // Elenco Progetti in ordine decrescente per anno (2026 - 2012)
-            // Struttura uniforme: title (intervento), location (località + provincia per esteso se non capoluogo), year (anno), captionOverlay (eventuale trafiletto sulla 2a foto)
             const projectsData = [
                 {
                     id: '01',
@@ -932,41 +1005,36 @@
                 `;
 
                 const overlayHTML = project.captionOverlay ? `
-                    <div class="absolute inset-x-0 bottom-0 p-4 sm:p-6 bg-ink/60 backdrop-blur-[2px] border-t border-white/15">
-                        <p class="text-[11px] sm:text-xs text-white/95 font-light leading-relaxed tracking-[0.01em] text-justify">
+                    <div class="absolute inset-x-0 bottom-0 p-4 sm:p-6 bg-[#0A0A0A]/75 backdrop-blur-[2px] border-t border-white/15">
+                        <p class="text-[11px] sm:text-xs text-[#F4F4F2] font-light leading-relaxed tracking-[0.01em] text-justify">
                             ${project.captionOverlay}
                         </p>
                     </div>
                 ` : '';
 
                 if (project.isPlaceholder) {
-                    // Spazio progetto fittizio predisposto per Foto 1 (fissa) + Foto 2 (hover / tap)
                     article.innerHTML = `
                         <div class="relative aspect-[4/3] w-full bg-surface border border-hairline overflow-hidden">
-                            <!-- Stato 1: Foto Fissa -->
                             <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-surface">
                                 <div class="w-10 h-px bg-hairline mb-3.5"></div>
                                 <span class="text-[11px] font-mono uppercase tracking-[0.2em] text-subtle">Slot ${project.id}</span>
                                 <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-subtle/75 mt-1.5">Foto 1 (Fissa) / Vista 2</span>
                                 <div class="w-10 h-px bg-hairline mt-3.5"></div>
                             </div>
-                            <!-- Stato 2: Anteprima Hover / Tap -->
-                            <div class="img-secondary absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#F2F2F2]">
+                            <div class="img-secondary absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-surface">
                                 <div class="w-10 h-px bg-ink/30 mb-3.5"></div>
                                 <span class="text-[11px] font-mono uppercase tracking-[0.2em] text-ink">Slot ${project.id} &mdash; Vista 2</span>
                                 <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-muted mt-1.5">Seconda immagine</span>
                                 <div class="w-10 h-px bg-ink/30 mt-3.5"></div>
                                 ${overlayHTML}
                             </div>
-                            <!-- Indicatore tattile discreto su smartphone/tablet -->
-                            <span class="photo-badge md:hidden absolute top-2.5 right-2.5 px-2 py-0.5 bg-white/90 border border-hairline text-[10px] font-mono text-ink pointer-events-none">
+                            <span class="photo-badge md:hidden absolute top-2.5 right-2.5 px-2 py-0.5 bg-paper/90 border border-hairline text-[10px] font-mono text-ink pointer-events-none">
                                 1 / 2
                             </span>
                         </div>
                         ${captionHTML}
                     `;
                 } else {
-                    // Progetto reale con 2 immagini (Foto 1 fissa + Foto 2 al passaggio del cursore o tap)
                     article.innerHTML = `
                         <div class="relative aspect-[4/3] w-full bg-surface border border-hairline overflow-hidden">
                             <!-- Foto 1 (Fissa) -->
@@ -989,7 +1057,7 @@
                                     class="w-full h-full object-cover"
                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                                 >
-                                <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#F2F2F2]">
+                                <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-surface">
                                     <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-ink">${project.title} &mdash; Vista 2</span>
                                     <code class="text-[10px] font-mono text-muted mt-2 break-all">${project.img2}</code>
                                 </div>
@@ -997,7 +1065,7 @@
                             </div>
 
                             <!-- Indicatore tattile discreto su smartphone/tablet -->
-                            <span class="photo-badge md:hidden absolute top-2.5 right-2.5 px-2 py-0.5 bg-white/90 border border-hairline text-[10px] font-mono text-ink pointer-events-none">
+                            <span class="photo-badge md:hidden absolute top-2.5 right-2.5 px-2 py-0.5 bg-paper/90 border border-hairline text-[10px] font-mono text-ink pointer-events-none">
                                 1 / 2
                             </span>
                         </div>
@@ -1059,10 +1127,10 @@
                 const messaggio = document.getElementById('messaggio').value.trim();
                 const privacy = document.getElementById('privacy').checked;
 
-                formFeedback.classList.remove('hidden', 'border-ink', 'text-ink', 'bg-surface', 'border-red-600', 'text-red-700');
+                formFeedback.classList.remove('hidden', 'border-ink', 'text-ink', 'bg-surface', 'border-red-500', 'text-red-400');
 
                 if (!nome || !email || !oggetto || !messaggio || !privacy) {
-                    formFeedback.classList.add('border-red-600', 'text-red-700');
+                    formFeedback.classList.add('border-red-500', 'text-red-400');
                     formFeedback.textContent = 'Compila tutti i campi obbligatori (*) e accetta l\'informativa sulla privacy per inviare il messaggio.';
                     return;
                 }
@@ -1105,7 +1173,7 @@
                     formFeedback.textContent = `Richiesta inviata correttamente. Grazie ${nome}, PROGETTO22 risponderà al più presto all'indirizzo ${email}.`;
                     contactForm.reset();
                 } catch (error) {
-                    formFeedback.classList.add('border-red-600', 'text-red-700');
+                    formFeedback.classList.add('border-red-500', 'text-red-400');
                     formFeedback.textContent = 'Si è verificato un problema nell\'invio. Puoi scriverci direttamente a info@progetto22.com.';
                 } finally {
                     submitBtn.disabled = false;
