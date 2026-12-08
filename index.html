@@ -272,30 +272,17 @@
             background-color: var(--modal-bg) !important;
         }
 
-        /* Transizione fluida per le immagini */
-        .project-img-wrapper {
-            overflow: hidden;
-            background-color: var(--bg-card-placeholder);
+        /* Transizione fluida tra Foto 1 (fissa) e Foto 2 (hover su desktop / tap su mobile) */
+        .project-card .img-secondary {
+            opacity: 0;
+            transition: opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
-
-        .project-img {
-            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+        @media (hover: hover) {
+            .project-card:hover .img-secondary {
+                opacity: 1;
+            }
         }
-
-        .project-img-wrapper:hover .project-img {
-            transform: scale(1.02);
-        }
-
-        /* Trafiletto narrativo in trasparenza sulla seconda foto */
-        .project-narrative-overlay {
-            background-color: var(--overlay-bg);
-            backdrop-filter: blur(3px);
-            -webkit-backdrop-filter: blur(3px);
-            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .project-img-wrapper:hover .project-narrative-overlay,
-        .project-img-wrapper.is-revealed .project-narrative-overlay {
+        .project-card.is-tapped .img-secondary {
             opacity: 1;
         }
 
@@ -508,7 +495,7 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-4">
-                        <span id="projects-counter" class="text-xs text-studio-muted uppercase tracking-[0.12em]" data-i18n="projects_count">26 Opere</span>
+                        <span id="projects-counter" class="text-xs text-studio-muted uppercase tracking-[0.12em]" data-i18n="projects_count">2026 — 2012 · 26 Opere</span>
                         
                         <button id="toggle-projects-btn" type="button" onclick="toggleProjectsSection()" aria-expanded="false" aria-controls="projects-expandable-content"
                             class="inline-flex items-center gap-3 px-6 py-3.5 border border-studio-line bg-studio-surface text-xs uppercase tracking-[0.16em] text-studio-ink hover:border-studio-ink transition-all duration-300 cursor-pointer">
@@ -521,8 +508,13 @@
                 </div>
 
                 <!-- Griglia Progetti Espandibile (Chiusa di default, si apre al click su Approfondisci) -->
-                <div id="projects-expandable-content" class="hidden mt-14 md:mt-20">
-                    <div id="projects-grid" class="space-y-24 md:space-y-32">
+                <div id="projects-expandable-content" class="hidden mt-12 md:mt-16">
+                    <div class="flex items-center justify-end mb-6 md:hidden">
+                        <span class="text-[11px] text-studio-muted" data-i18n="projects_tap_hint">Tocca una scheda per vista 2</span>
+                    </div>
+
+                    <!-- Griglia: 1 colonna su mobile (<768px), 2 colonne su tablet/desktop (>=768px) -->
+                    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12 sm:gap-y-16">
                         <!-- I 26 progetti vengono renderizzati dinamicamente via JavaScript -->
                     </div>
 
@@ -530,7 +522,7 @@
                     <div class="mt-20 pt-10 border-t border-studio-line flex justify-center">
                         <button type="button" onclick="toggleProjectsSection(true)"
                             class="inline-flex items-center gap-3 px-6 py-3 border border-studio-line text-xs uppercase tracking-[0.16em] text-studio-muted hover:text-studio-ink hover:border-studio-ink transition-colors cursor-pointer">
-                            <span data-i18n="projects_btn_close">Chiudi Archivio Progetti</span>
+                            <span data-i18n="projects_btn_close">Chiudi Lavori Selezionati</span>
                             <svg class="w-3.5 h-3.5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.4" d="M19 9l-7 7-7-7"></path>
                             </svg>
@@ -915,7 +907,7 @@
                         <strong class="font-normal text-studio-ink">Geom. Daniele Livi</strong> — P.IVA 01653190486 — Iscrizione Collegio dei Geometri di Firenze N. 2163/10
                     </p>
                     <p data-i18n="footer_giorgio">
-                        <strong class="font-normal text-studio-ink">Arch. Giorgio Pinelli</strong> — P.IVA 01362430471 — Iscrizione Ordine degli Architetti P.P.C. di Firenze N. A8289
+                        <strong class="font-normal text-studio-ink">Arch. Giorgio Pinelli</strong> — P.IVA 06437430488 — Iscrizione Ordine degli Architetti P.P.C. di Firenze N. A8289
                     </p>
                     <p class="pt-1 text-neutral-400" data-i18n="footer_rc">
                         Polizze RC Professionale attive per entrambi gli studi professionali ai sensi della normativa vigente.
@@ -967,7 +959,7 @@
             <div class="space-y-4 text-xs font-light text-studio-muted leading-relaxed">
                 <p data-i18n="privacy_modal_p1">
                     <strong class="font-normal text-studio-ink">Titolari del Trattamento:</strong><br>
-                    Ing. Marco Coppini (P.IVA 01941270472), Geom. Daniele Livi (P.IVA 01653190486) e Arch. Giorgio Pinelli (P.IVA 01362430471), 
+                    Ing. Marco Coppini (P.IVA 01941270472), Geom. Daniele Livi (P.IVA 01653190486) e Arch. Giorgio Pinelli (P.IVA 06437430488), 
                     operanti presso le sedi di Vicolo dei Pedoni snc, 51100 Pistoia (PT) e Corso Bartolomeo Corsini 41, 50031 Barberino di Mugello (FI). 
                     Email di contatto: info@progetto22.com.
                 </p>
@@ -1015,7 +1007,8 @@
                 hero_title: "L'esperienza guida. La visione progetta. Il progetto prende forma.",
                 hero_desc: "Architettura, ingegneria e competenze tecniche integrate. Un unico approccio, dall'idea alla realizzazione.",
                 projects_title: "Lavori Selezionati",
-                projects_count: "26 Opere",
+                projects_count: "2026 — 2012 · 26 Opere",
+                projects_tap_hint: "Tocca una scheda per vista 2",
                 projects_btn_open: "Approfondisci",
                 projects_btn_close: "Chiudi Lavori Selezionati",
                 visit_website: "Visita il sito",
@@ -1078,13 +1071,13 @@
                 footer_sub: "Studio di Architettura, Ingegneria e Topografia",
                 footer_marco: '<strong class="font-normal text-studio-ink">Ing. Marco Coppini</strong> — P.IVA 01941270472 — Iscrizione Ordine degli Ingegneri della Provincia di Pistoia N. 936',
                 footer_daniele: '<strong class="font-normal text-studio-ink">Geom. Daniele Livi</strong> — P.IVA 01653190486 — Iscrizione Collegio dei Geometri di Firenze N. 2163/10',
-                footer_giorgio: '<strong class="font-normal text-studio-ink">Arch. Giorgio Pinelli</strong> — P.IVA 01362430471 — Iscrizione Ordine degli Architetti P.P.C. di Firenze N. A8289',
+                footer_giorgio: '<strong class="font-normal text-studio-ink">Arch. Giorgio Pinelli</strong> — P.IVA 06437430488 — Iscrizione Ordine degli Architetti P.P.C. di Firenze N. A8289',
                 footer_rc: "Polizze RC Professionale attive per entrambi gli studi professionali ai sensi della normativa vigente.",
                 footer_rights: "Tutti i diritti riservati.",
                 footer_privacy: "Privacy & Cookie Policy",
                 footer_top: "Torna su ↑",
                 privacy_modal_title: "Informativa sulla Privacy (Art. 13 Reg. UE 2016/679)",
-                privacy_modal_p1: '<strong class="font-normal text-studio-ink">Titolari del Trattamento:</strong><br>Ing. Marco Coppini (P.IVA 01941270472), Geom. Daniele Livi (P.IVA 01653190486) e Arch. Giorgio Pinelli (P.IVA 01362430471), operanti presso le sedi di Vicolo dei Pedoni snc, 51100 Pistoia (PT) e Corso Bartolomeo Corsini 41, 50031 Barberino di Mugello (FI). Email di contatto: info@progetto22.com.',
+                privacy_modal_p1: '<strong class="font-normal text-studio-ink">Titolari del Trattamento:</strong><br>Ing. Marco Coppini (P.IVA 01941270472), Geom. Daniele Livi (P.IVA 01653190486) e Arch. Giorgio Pinelli (P.IVA 06437430488), operanti presso le sedi di Vicolo dei Pedoni snc, 51100 Pistoia (PT) e Corso Bartolomeo Corsini 41, 50031 Barberino di Mugello (FI). Email di contatto: info@progetto22.com.',
                 privacy_modal_p2: '<strong class="font-normal text-studio-ink">Finalità e Base Giuridica:</strong><br>I dati personali forniti volontariamente tramite il modulo di contatto o via posta elettronica (nome, email, telefono, dettagli tecnici della richiesta) sono trattati esclusivamente per rispondere alle richieste di informazioni, formulare preventivi o fissare incontri professionali.',
                 privacy_modal_p3: '<strong class="font-normal text-studio-ink">Modalità di Trattamento e Conservazione:</strong><br>Il trattamento avviene mediante strumenti informatici e telematici con misure di sicurezza adeguate. I dati non vengono ceduti a terzi né diffusi, e sono conservati per il tempo strettamente necessario all\'evasione della richiesta o all\'adempimento di obblighi di legge.',
                 privacy_modal_p4: '<strong class="font-normal text-studio-ink">Cookie Tecnici:</strong><br>Il presente sito utilizza esclusivamente risorse tecniche necessarie alla corretta visualizzazione delle pagine e non impiega cookie di profilazione commerciale.'
@@ -1101,7 +1094,8 @@
                 hero_title: "Experience guides. Vision designs. The project takes shape.",
                 hero_desc: "Architecture, engineering, and integrated technical expertise. A single approach, from concept to completion.",
                 projects_title: "Selected Works",
-                projects_count: "26 Works",
+                projects_count: "2026 — 2012 · 26 Works",
+                projects_tap_hint: "Tap a card for view 2",
                 projects_btn_open: "Explore Works",
                 projects_btn_close: "Close Selected Works",
                 visit_website: "Visit website",
@@ -1162,276 +1156,302 @@
                 form_privacy_2: "and consent to the processing of personal data pursuant to EU Reg. 2016/679 (GDPR).",
                 form_submit: "Send Inquiry",
                 footer_sub: "Architecture, Engineering & Land Surveying Studio",
-                footer_marco: '<strong class="font-normal text-studio-ink">Eng. Marco Coppini</strong> — VAT 01941270472 — Registered with the Order of Engineers of Pistoia No. 936',
-                footer_daniele: '<strong class="font-normal text-studio-ink">Surv. Daniele Livi</strong> — VAT 01653190486 — Registered with the Board of Surveyors of Florence No. 2163/10',
-                footer_giorgio: '<strong class="font-normal text-studio-ink">Arch. Giorgio Pinelli</strong> — VAT 01362430471 — Registered with the Order of Architects P.P.C. of Florence No. A8289',
-                footer_rc: "Active Professional Indemnity Insurance policies held for all practices in accordance with current regulations.",
+                footer_marco: '<strong class="font-normal text-studio-ink">Eng. Marco Coppini</strong> — VAT 01941270472 — Order of Engineers of Pistoia Reg. No. 936',
+                footer_daniele: '<strong class="font-normal text-studio-ink">Surv. Daniele Livi</strong> — VAT 01653190486 — Board of Surveyors of Florence Reg. No. 2163/10',
+                footer_giorgio: '<strong class="font-normal text-studio-ink">Arch. Giorgio Pinelli</strong> — VAT 06437430488 — Order of Architects P.P.C. of Florence Reg. No. A8289',
+                footer_rc: "Active Professional Indemnity Insurance policies for both studios in compliance with applicable regulations.",
                 footer_rights: "All rights reserved.",
                 footer_privacy: "Privacy & Cookie Policy",
                 footer_top: "Back to top ↑",
                 privacy_modal_title: "Privacy Policy (Art. 13 EU Reg. 2016/679)",
-                privacy_modal_p1: '<strong class="font-normal text-studio-ink">Data Controllers:</strong><br>Eng. Marco Coppini (VAT 01941270472), Surv. Daniele Livi (VAT 01653190486), and Arch. Giorgio Pinelli (VAT 01362430471), practicing at Vicolo dei Pedoni snc, 51100 Pistoia (PT) and Corso Bartolomeo Corsini 41, 50031 Barberino di Mugello (FI), Italy. Contact email: info@progetto22.com.',
-                privacy_modal_p2: '<strong class="font-normal text-studio-ink">Purpose and Legal Basis:</strong><br>Personal data voluntarily provided via the contact form or email (name, email, phone number, technical details of the request) are processed exclusively to respond to inquiries, prepare fee proposals, or schedule professional consultations.',
-                privacy_modal_p3: '<strong class="font-normal text-studio-ink">Processing Methods and Retention:</strong><br>Data are processed using electronic tools with appropriate security measures, are never disclosed or sold to third parties, and are retained strictly for the time required to fulfill the request or comply with legal obligations.',
-                privacy_modal_p4: '<strong class="font-normal text-studio-ink">Technical Cookies:</strong><br>This website uses exclusively technical resources required for proper page rendering and does not use commercial profiling cookies.'
+                privacy_modal_p1: '<strong class="font-normal text-studio-ink">Data Controllers:</strong><br>Eng. Marco Coppini (VAT 01941270472), Surv. Daniele Livi (VAT 01653190486) and Arch. Giorgio Pinelli (VAT 06437430488), operating at Vicolo dei Pedoni snc, 51100 Pistoia (PT) and Corso Bartolomeo Corsini 41, 50031 Barberino di Mugello (FI), Italy. Contact email: info@progetto22.com.',
+                privacy_modal_p2: '<strong class="font-normal text-studio-ink">Purpose & Legal Basis:</strong><br>Personal data voluntarily provided via the contact form or email (name, email, phone, technical details of the inquiry) are processed solely to respond to requests for information, prepare quotes or schedule professional meetings.',
+                privacy_modal_p3: '<strong class="font-normal text-studio-ink">Processing & Retention:</strong><br>Data are processed electronically with appropriate security measures, are never disclosed or transferred to third parties, and are retained strictly for the time required to handle the request or fulfill legal obligations.',
+                privacy_modal_p4: '<strong class="font-normal text-studio-ink">Technical Cookies:</strong><br>This website uses exclusively technical resources required for proper page rendering and does not employ commercial profiling cookies.'
             }
         };
 
-        // Catalogo completo dei 26 progetti con testi bilingue IT / EN
+        // Catalogo completo dei 26 progetti con testi bilingue IT / EN (come da archivio originale)
         const projectsData = [
             {
-                title: "Sistemazioni Esterne",
-                title_en: "Outdoor Landscape Works",
-                location: "Pistoia",
-                location_en: "Pistoia",
-                year: "2026",
-                status: "in progress",
-                status_en: "in progress",
-                img1: "villa gm 1.jpg",
-                img2: "villa gm 2.jpg"
+                id: '01',
+                title: 'SISTEMAZIONI ESTERNE',
+                titleEn: 'EXTERIOR LANDSCAPING',
+                location: 'Barberino di Mugello (Firenze)',
+                locationEn: 'Barberino di Mugello (Florence)',
+                year: '2026',
+                statusLabel: 'in progress',
+                statusLabelEn: 'in progress',
+                img1: 'GIULIANI 3.jpg',
+                img2: 'GIULIANI 1.jpg'
             },
             {
-                title: "Riqualificazione Storica",
-                title_en: "Historic Building Redevelopment",
-                location: "Pistoia",
-                location_en: "Pistoia",
-                year: "2026",
-                status: "in progress",
-                status_en: "in progress",
-                img1: "villa 1 (2).jpg",
-                img2: "villa 1 (1).jpg"
+                id: '02',
+                title: 'RIQUALIFICAZIONE STORICA',
+                titleEn: 'HISTORIC BUILDING REDEVELOPMENT',
+                location: 'Borgo San Lorenzo (Firenze)',
+                locationEn: 'Borgo San Lorenzo (Florence)',
+                year: '2026',
+                statusLabel: 'in progress',
+                statusLabelEn: 'in progress',
+                img1: 'Villa toscana al tramonto.png',
+                img2: 'ChatGPT Image 31 lug 2026, 16_12_34.png'
             },
             {
-                title: "Villa GM",
-                title_en: "Villa GM",
-                location: "Pistoia",
-                location_en: "Pistoia",
-                year: "2025",
-                img1: "piscina 1.jpg",
-                img2: "piscina 2.jpg"
+                id: '03',
+                title: 'VILLA GM',
+                titleEn: 'VILLA GM',
+                location: 'Monsummano Terme (Pistoia)',
+                locationEn: 'Monsummano Terme (Pistoia)',
+                year: '2026',
+                img1: 'IMG_5367.jpg',
+                img2: 'IMG_5871.jpg'
             },
             {
-                title: "Industria 5.0 — Direzione Tecnica di Cantiere",
-                title_en: "Industry 5.0 — Technical Site Supervision",
-                location: "Pistoia",
-                location_en: "Pistoia",
-                year: "2025",
-                img1: "20250924_102710.jpg",
-                img2: "20251127_124806.jpg"
+                id: '04',
+                title: 'SUPPORTO TECNICO DI CANTIERE',
+                titleEn: 'TECHNICAL SITE SUPPORT',
+                location: 'Donoratico (Livorno)',
+                locationEn: 'Donoratico (Livorno)',
+                year: '2025',
+                img1: '20250207_143825 (1).jpg',
+                img2: '20250324_150149 (1).jpg'
             },
             {
-                title: "Casa AG",
-                title_en: "Casa AG",
-                location: "Pontassieve (Firenze)",
-                location_en: "Pontassieve (Florence)",
-                year: "2025",
-                img1: "casa ag 1 (1).jpg",
-                img2: "casa ag 1 (2).jpg"
+                id: '05',
+                title: 'SISTEMAZIONE MOVIMENTO FRANOSO',
+                titleEn: 'LANDSLIDE STABILIZATION WORKS',
+                location: 'Carmignano (Prato)',
+                locationEn: 'Carmignano (Prato)',
+                year: '2025',
+                img1: 'IMG_4231.jpg',
+                img2: 'IMG_4096.jpg'
             },
             {
-                title: "Recupero Sottotetto",
-                title_en: "Attic Conversion & Recovery",
-                location: "Firenze",
-                location_en: "Florence",
-                year: "2025",
-                img1: "firenze 1.jpg",
-                img2: "firenze 2.jpg"
+                id: '06',
+                title: 'INDUSTRIA 5.0 — DIREZIONE TECNICA DI CANTIERE',
+                titleEn: 'INDUSTRY 5.0 — TECHNICAL SITE MANAGEMENT',
+                location: 'Montespertoli (Firenze)',
+                locationEn: 'Montespertoli (Florence)',
+                year: '2025',
+                img1: '20250924_102710.jpg',
+                img2: '20251127_124806.jpg'
             },
             {
-                title: "Restauro Ex Chiesa",
-                title_en: "Former Church Restoration",
-                location: "Pistoia",
-                location_en: "Pistoia",
-                year: "2025",
-                overlayText: "Non conservare semplicemente il passato, ma comprenderlo, valorizzarlo e renderlo capace di dialogare con il presente e con il futuro.",
-                overlayText_en: "Not merely preserving the past, but understanding it, enhancing it, and enabling it to dialogue with the present and the future.",
-                img1: "chiesa 1.jpg",
-                img2: "chiesa 2.jpg"
+                id: '07',
+                title: 'SUPPORTO TECNICO DI CANTIERE',
+                titleEn: 'TECHNICAL SITE SUPPORT',
+                location: 'Waterfront di Levante — Genova',
+                locationEn: 'Waterfront di Levante — Genoa',
+                year: '2024',
+                img1: '20240809_094614 (1).jpg',
+                img2: '20240814_164358 (1).jpg',
+                captionOverlay: "Un'esperienza professionale intensa e avvincente all'interno di un intervento residenziale di straordinaria complessità, a Genova, in prossimità del Padiglione Blu progettato da Renzo Piano Building Workshop (RPBW). In collaborazione con il responsabile di commessa di CDS Costruzioni S.p.A., abbiamo fornito supporto tecnico e operativo nella fase finale dei lavori, occupandoci delle attività di verifica, completamento e consegna delle unità abitative ai clienti finali. Una sfida fatta di coordinamento, gestione delle criticità e problem solving, arricchita dall'incontro con professionalità e persone di grande valore.",
+                captionOverlayEn: "An intense and rewarding professional experience within a residential development of extraordinary complexity in Genoa, adjacent to the Blue Pavilion designed by Renzo Piano Building Workshop (RPBW). In collaboration with the project manager of CDS Costruzioni S.p.A., we provided technical and operational support during the final stage of construction, overseeing inspection, completion and handover of the residential units to end clients. A challenge defined by coordination, issue resolution and problem solving, enriched by working alongside professionals of great value."
             },
             {
-                title: "Riqualificazione Sede Logistica",
-                title_en: "Logistics Headquarters Redevelopment",
-                location: "Prato",
-                location_en: "Prato",
-                year: "2025",
-                img1: "prato 1.jpg",
-                img2: "prato 2.jpg"
+                id: '08',
+                title: 'CASA MG',
+                titleEn: 'CASA MG',
+                location: 'Pistoia',
+                locationEn: 'Pistoia',
+                year: '2024',
+                img1: 'GIORGIO-2.jpg',
+                img2: 'GIORGIO-11.jpg'
             },
             {
-                title: "Waterfront di Levante",
-                title_en: "Waterfront di Levante",
-                location: "Genova",
-                location_en: "Genoa",
-                year: "2024",
-                overlayText: "Un'esperienza professionale intensa e avvincente all'interno di un intervento residenziale di straordinaria complessità, a Genova, in prossimità del Padiglione Blu progettato da Renzo Piano Building Workshop (RPBW). In collaborazione con il responsabile di commessa di CDS Costruzioni S.p.A., abbiamo fornito supporto tecnico e operativo nella fase finale dei lavori, occupandoci delle attività di verifica, completamento e consegna delle unità abitative ai clienti finali. Una sfida fatta di coordinamento, gestione delle criticità e problem solving, arricchita dall'incontro con professionalità e persone di grande valore.",
-                overlayText_en: "An intense and rewarding professional experience within a residential development of extraordinary complexity in Genoa, adjacent to the Blue Pavilion designed by Renzo Piano Building Workshop (RPBW). In collaboration with the project manager of CDS Costruzioni S.p.A., we provided technical and operational support during the final construction stage, overseeing inspection, completion, and handover of the residential units to end clients. A challenge defined by coordination, critical issue management, and problem solving, enriched by working alongside professionals of great value.",
-                img1: "ge 1.jpg",
-                img2: "ge 2.jpg"
+                id: '09',
+                title: 'RESTAURO EX CHIESA',
+                titleEn: 'FORMER CHURCH RESTORATION',
+                location: 'Barberino di Mugello (Firenze)',
+                locationEn: 'Barberino di Mugello (Florence)',
+                year: '2023',
+                img1: '20240216_110150 (1).jpg',
+                img2: '20240716_144530 copy (1).jpg',
+                captionOverlay: 'Non conservare semplicemente il passato, ma comprenderlo, valorizzarlo e renderlo capace di dialogare con il presente e con il futuro.',
+                captionOverlayEn: 'Not merely preserving the past, but understanding it, enhancing its value and enabling it to converse with the present and the future.'
             },
             {
-                title: "Casa GC",
-                title_en: "Casa GC",
-                location: "Pistoia",
-                location_en: "Pistoia",
-                year: "2024",
-                img1: "gc 1.jpg",
-                img2: "gc 2.jpg"
+                id: '10',
+                title: 'CASA CG',
+                titleEn: 'CASA CG',
+                location: 'Barberino di Mugello (Firenze)',
+                locationEn: 'Barberino di Mugello (Florence)',
+                year: '2023',
+                img1: '2.jpg',
+                img2: '3.jpg',
+                captionOverlay: "La qualità di uno spazio non si misura soltanto nell'insieme, ma soprattutto nella cura dei suoi dettagli.",
+                captionOverlayEn: 'The quality of a space is not measured solely as a whole, but above all in the care devoted to its details.'
             },
             {
-                title: "Casa CG",
-                title_en: "Casa CG",
-                location: "Pistoia",
-                location_en: "Pistoia",
-                year: "2023",
-                overlayText: "La qualità di uno spazio non si misura soltanto nell'insieme, ma soprattutto nella cura dei suoi dettagli.",
-                overlayText_en: "The quality of a space is not measured solely by the whole, but above all by the care devoted to its details.",
-                img1: "cg 1.jpg",
-                img2: "cg 2.jpg"
+                id: '11',
+                title: 'CASA FF',
+                titleEn: 'CASA FF',
+                location: 'Abetone (Pistoia)',
+                locationEn: 'Abetone (Pistoia)',
+                year: '2023',
+                img1: '20230807_152821.jpg',
+                img2: '20230904_155427.jpg'
             },
             {
-                title: "Casa LP",
-                title_en: "Casa LP",
-                location: "Bologna",
-                location_en: "Bologna",
-                year: "2023",
-                img1: "bo 1.jpg",
-                img2: "bo 2.jpg"
+                id: '12',
+                title: 'VILLETTA BC',
+                titleEn: 'VILLETTA BC',
+                location: 'Piteglio (Pistoia)',
+                locationEn: 'Piteglio (Pistoia)',
+                year: '2022',
+                img1: 'st 2.jpeg',
+                img2: 'st 1.jpeg'
             },
             {
-                title: "Hotel L'Orologio — Direzione Lavori",
-                title_en: "Hotel L'Orologio — Construction Supervision",
-                location: "Venezia",
-                location_en: "Venice",
-                year: "2023",
+                id: '13',
+                title: 'NUOVA COPERTURA VILLA',
+                titleEn: 'NEW VILLA ROOF STRUCTURE',
+                location: 'Montecatini Terme (Pistoia)',
+                locationEn: 'Montecatini Terme (Pistoia)',
+                year: '2022',
+                img1: 'IMG_7688.jpg',
+                img2: 'IMG_7689.jpg'
+            },
+            {
+                id: '14',
+                title: 'CASA VV',
+                titleEn: 'CASA VV',
+                location: 'Scandicci (Firenze)',
+                locationEn: 'Scandicci (Florence)',
+                year: '2022',
+                img1: 'IMG_20220401_175137.jpg',
+                img2: 'IMG_20220401_175312.jpg'
+            },
+            {
+                id: '15',
+                title: 'DIREZIONE LAVORI',
+                titleEn: 'WORKS SUPERVISION',
+                location: 'Paganico (Grosseto)',
+                locationEn: 'Paganico (Grosseto)',
+                year: '2022',
+                img1: '20231012_160716.jpg',
+                img2: '20231012_160802.jpg'
+            },
+            {
+                id: '16',
+                title: 'CASA CM',
+                titleEn: 'CASA CM',
+                location: 'Montale (Pistoia)',
+                locationEn: 'Montale (Pistoia)',
+                year: '2020',
+                statusLabel: 'idea progettuale',
+                statusLabelEn: 'design concept',
+                img1: 'Cucina elegante con tavolo da colazione (1).jpg',
+                img2: 'Cucina di lusso con vista sul giardino (1).jpg'
+            },
+            {
+                id: '17',
+                title: 'ATELIER FINI',
+                titleEn: 'ATELIER FINI',
+                location: 'Barberino di Mugello (Firenze)',
+                locationEn: 'Barberino di Mugello (Florence)',
+                year: '2020',
+                img1: 'APPARTAMENTO FINI.jpeg',
+                img2: 'IMG_20210615_121212.jpg'
+            },
+            {
+                id: '18',
+                title: 'CORNELIANI CONCEPT STORE',
+                titleEn: 'CORNELIANI CONCEPT STORE',
+                location: 'Milano',
+                locationEn: 'Milan',
+                year: '2020',
+                statusLabel: 'idea progettuale',
+                statusLabelEn: 'design concept',
+                img1: '7_View02_Post.jpg',
+                img2: '7_View07_Post.jpg'
+            },
+            {
+                id: '19',
+                title: 'PALESTRA ZONA 18',
+                titleEn: 'ZONA 18 FITNESS CLUB',
+                location: 'Pistoia',
+                locationEn: 'Pistoia',
+                year: '2019',
+                img1: 'WhatsApp Image 2020-06-11 at 00.32.26 (1).jpeg',
+                img2: 'WhatsApp Image 2020-06-11 at 00.32.25 (1).jpeg'
+            },
+            {
+                id: '20',
+                title: 'CONCEPT STORE DUBAI',
+                titleEn: 'CONCEPT STORE DUBAI',
+                location: 'Dubai',
+                locationEn: 'Dubai',
+                year: '2019',
+                statusLabel: 'idea progettuale',
+                statusLabelEn: 'design concept',
+                img1: '1.jpg',
+                img2: '2_2.jpg'
+            },
+            {
+                id: '21',
+                title: 'CONCEPT STORE ICONS',
+                titleEn: 'CONCEPT STORE ICONS',
+                location: 'Milano',
+                locationEn: 'Milan',
+                year: '2019',
+                statusLabel: 'idea progettuale',
+                statusLabelEn: 'design concept',
+                img1: 'Icons 03 - Interior view.jpg',
+                img2: 'Icons 04 - Interior view.jpg'
+            },
+            {
+                id: '22',
+                title: 'BOTTEGA TUO GOURMET',
+                titleEn: 'BOTTEGA TUO GOURMET',
+                location: 'Barberino di Mugello (Firenze)',
+                locationEn: 'Barberino di Mugello (Florence)',
+                year: '2018',
+                link: 'https://www.tuogourmet.it',
+                linkLabel: 'www.tuogourmet.it',
+                img1: 'tuo 1.jpg',
+                img2: 'tuo 2.jpg'
+            },
+            {
+                id: '23',
+                title: 'CASA AG',
+                titleEn: 'CASA AG',
+                location: 'Pontassieve (Firenze)',
+                locationEn: 'Pontassieve (Florence)',
+                year: '2018',
+                img1: 'casa ag 1 (1).jpg',
+                img2: 'casa ag 2 (1).jpg'
+            },
+            {
+                id: '24',
+                title: 'CASA GF',
+                titleEn: 'CASA GF',
+                location: 'Pistoia',
+                locationEn: 'Pistoia',
+                year: '2017',
+                img1: 'IMG_20190329_121647.jpg',
+                img2: 'IMG_20190329_121838.jpg'
+            },
+            {
+                id: '25',
+                title: "HOTEL L'OROLOGIO — FURNITURE DESIGN",
+                titleEn: "HOTEL L'OROLOGIO — FURNITURE DESIGN",
+                location: 'Venezia',
+                locationEn: 'Venice',
+                year: '2015',
                 img1: "l'o 6.jpg",
                 img2: "l'o 5.jpg"
             },
             {
-                title: "Showroom 1",
-                title_en: "Showroom 1",
-                location: "Milano",
-                location_en: "Milan",
-                year: "2023",
-                img1: "showroom 1 (1).jpg",
-                img2: "showroom 1 (2).jpg"
-            },
-            {
-                title: "Showroom 2",
-                title_en: "Showroom 2",
-                location: "Milano",
-                location_en: "Milan",
-                year: "2023",
-                img1: "showroom 2 (1).jpg",
-                img2: "showroom 2 (2).jpg"
-            },
-            {
-                title: "Casa CM",
-                title_en: "Casa CM",
-                location: "Montale (Pistoia)",
-                location_en: "Montale (Pistoia)",
-                year: "2022",
-                status: "idea progettuale",
-                status_en: "design concept",
-                img1: "cm 1.jpg",
-                img2: "cm 2.jpg"
-            },
-            {
-                title: "Casa L",
-                title_en: "Casa L",
-                location: "Firenze",
-                location_en: "Florence",
-                year: "2022",
-                img1: "l 1.jpg",
-                img2: "l 2.jpg"
-            },
-            {
-                title: "Uffici",
-                title_en: "Offices",
-                location: "Firenze",
-                location_en: "Florence",
-                year: "2021",
-                img1: "uffici 1.jpg",
-                img2: "uffici 2.jpg"
-            },
-            {
-                title: "Casa MR",
-                title_en: "Casa MR",
-                location: "Firenze",
-                location_en: "Florence",
-                year: "2021",
-                img1: "mr 1.jpg",
-                img2: "mr 2.jpg"
-            },
-            {
-                title: "Casa GP",
-                title_en: "Casa GP",
-                location: "Pistoia",
-                location_en: "Pistoia",
-                year: "2020",
-                img1: "gp 1.jpg",
-                img2: "gp 2.jpg"
-            },
-            {
-                title: "Villa a Forte dei Marmi",
-                title_en: "Villa in Forte dei Marmi",
-                location: "Lucca",
-                location_en: "Lucca",
-                year: "2019",
-                img1: "fdm 1.jpg",
-                img2: "fdm 2.jpg"
-            },
-            {
-                title: "Hotel Palazzo Guadagni",
-                title_en: "Hotel Palazzo Guadagni",
-                location: "Firenze",
-                location_en: "Florence",
-                year: "2019",
-                img1: "pg 1.jpg",
-                img2: "pg 2.jpg"
-            },
-            {
-                title: "Bottega TUO Gourmet",
-                title_en: "Bottega TUO Gourmet",
-                location: "Barberino di Mugello (Firenze)",
-                location_en: "Barberino di Mugello (Florence)",
-                year: "2018",
-                externalUrl: "https://www.tuogourmet.it",
-                externalLabel: "www.tuogourmet.it",
-                img1: "tuo 1.jpg",
-                img2: "tuo 2.jpg"
-            },
-            {
-                title: "Corneliani Concept Store",
-                title_en: "Corneliani Concept Store",
-                location: "Milano",
-                location_en: "Milan",
-                year: "2015",
-                status: "idea progettuale",
-                status_en: "design concept",
-                img1: "corneliani 1.jpg",
-                img2: "corneliani 2.jpg"
-            },
-            {
-                title: "Concept Store Dubai",
-                title_en: "Concept Store Dubai",
-                location: "Emirati Arabi Uniti",
-                location_en: "United Arab Emirates",
-                year: "2015",
-                status: "idea progettuale",
-                status_en: "design concept",
-                img1: "dubai 1.jpg",
-                img2: "dubai 2.jpg"
-            },
-            {
-                title: "Concept Store Icons",
-                title_en: "Concept Store Icons",
-                location: "Retail Concept",
-                location_en: "Retail Concept",
-                year: "2015",
-                status: "idea progettuale",
-                status_en: "design concept",
-                img1: "icons 1.jpg",
-                img2: "icons 2.jpg"
+                id: '26',
+                title: "HOTEL L'OROLOGIO — FURNITURE DESIGN",
+                titleEn: "HOTEL L'OROLOGIO — FURNITURE DESIGN",
+                location: 'Firenze',
+                locationEn: 'Florence',
+                year: '2012',
+                img1: "l'o 3.jpg",
+                img2: "l'o 4.jpg"
             }
         ];
 
@@ -1587,109 +1607,138 @@
 
             itBtns.forEach(btn => {
                 if (!btn) return;
-                btn.classList.toggle('font-medium', lang === 'it');
-                btn.classList.toggle('text-studio-ink', lang === 'it');
-                btn.classList.toggle('text-studio-muted', lang !== 'it');
+                if (lang === 'it') {
+                    btn.classList.add('font-medium', 'text-studio-ink');
+                    btn.classList.remove('text-studio-muted');
+                } else {
+                    btn.classList.remove('font-medium', 'text-studio-ink');
+                    btn.classList.add('text-studio-muted');
+                }
             });
 
             enBtns.forEach(btn => {
                 if (!btn) return;
-                btn.classList.toggle('font-medium', lang === 'en');
-                btn.classList.toggle('text-studio-ink', lang === 'en');
-                btn.classList.toggle('text-studio-muted', lang !== 'en');
+                if (lang === 'en') {
+                    btn.classList.add('font-medium', 'text-studio-ink');
+                    btn.classList.remove('text-studio-muted');
+                } else {
+                    btn.classList.remove('font-medium', 'text-studio-ink');
+                    btn.classList.add('text-studio-muted');
+                }
             });
 
-            // Aggiorna etichetta bottone Approfondisci / Chiudi e tema
-            const toggleProjLabel = document.getElementById('toggle-projects-label');
-            if (toggleProjLabel) {
-                toggleProjLabel.textContent = isProjectsExpanded ? dict.projects_btn_close : dict.projects_btn_open;
+            // Aggiorna etichetta pulsante Approfondisci / Chiudi e tema
+            const btnLabel = document.getElementById('toggle-projects-label');
+            if (btnLabel) {
+                btnLabel.textContent = isProjectsExpanded ? dict.projects_btn_close : dict.projects_btn_open;
             }
             updateThemeLabels();
-
-            // Ri-renderizza la griglia dei 26 progetti nella lingua selezionata
             renderProjects();
         }
 
-        // Rendering dinamico della griglia progetti
+        // Rendering dinamico della griglia progetti (struttura a 2 colonne con Vista 1 / Vista 2 su hover e tap)
         function renderProjects() {
             const grid = document.getElementById('projects-grid');
             if (!grid) return;
 
-            const dict = i18n[currentLang];
+            const isEn = currentLang === 'en';
+            grid.innerHTML = '';
 
-            grid.innerHTML = projectsData.map((proj) => {
-                const title = currentLang === 'en' ? (proj.title_en || proj.title) : proj.title;
-                const location = currentLang === 'en' ? (proj.location_en || proj.location) : proj.location;
-                const status = currentLang === 'en' ? (proj.status_en || proj.status) : proj.status;
-                const overlayText = currentLang === 'en' ? (proj.overlayText_en || proj.overlayText) : proj.overlayText;
+            projectsData.forEach((project) => {
+                const article = document.createElement('article');
+                article.className = 'project-card group cursor-pointer select-none';
 
-                const img1Encoded = encodeURI(proj.img1);
-                const img2Encoded = encodeURI(proj.img2);
-                const safeTitle = title.replace(/'/g, "\\'");
-                const safeLoc = `${location} — ${proj.year}`.replace(/'/g, "\\'");
+                const displayTitle = isEn && project.titleEn ? project.titleEn : project.title;
+                const displayLocation = isEn && project.locationEn ? project.locationEn : project.location;
+                const displayOverlay = isEn && project.captionOverlayEn ? project.captionOverlayEn : project.captionOverlay;
+                const displayStatus = isEn && project.statusLabelEn ? project.statusLabelEn : project.statusLabel;
+                const view1Label = isEn ? 'View 1' : 'Vista 1';
+                const view2Label = isEn ? 'View 2' : 'Vista 2';
 
-                const statusHtml = status
-                    ? `<span class="block text-[11px] italic tracking-[0.06em] text-studio-muted mt-0.5">${status}</span>`
-                    : '';
+                const img1Encoded = encodeURI(project.img1);
+                const img2Encoded = encodeURI(project.img2);
 
-                const externalLinkHtml = proj.externalUrl
-                    ? `<a href="${proj.externalUrl}" target="_blank" rel="noopener noreferrer" 
-                          class="inline-block mt-1.5 text-xs tracking-[0.06em] text-studio-ink underline underline-offset-4 hover:opacity-70 transition-opacity">
-                          ${proj.externalLabel || dict.visit_website} &rarr;
-                       </a>`
-                    : '';
+                const linkHTML = project.link ? `
+                    <a href="${project.link}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[11px] font-mono text-studio-ink border-b border-studio-ink hover:text-studio-muted hover:border-studio-muted transition-colors shrink-0">
+                        ${project.linkLabel || project.link} &rarr;
+                    </a>
+                ` : '';
 
-                const secondImageOverlayHtml = overlayText
-                    ? `<div onclick="this.parentElement.classList.toggle('is-revealed')"
-                            class="project-narrative-overlay absolute inset-0 opacity-0 flex items-center justify-center p-6 sm:p-10 md:p-12 cursor-pointer">
-                            <p class="text-white/95 text-xs sm:text-sm md:text-[15px] font-light leading-relaxed tracking-wide text-justify max-w-lg">
-                                ${overlayText}
-                            </p>
-                       </div>`
-                    : '';
+                const statusHTML = displayStatus ? `
+                    <span class="text-[10px] font-mono lowercase tracking-[0.06em] text-neutral-400 shrink-0">${displayStatus}</span>
+                ` : '';
 
-                return `
-                    <article class="group">
-                        <!-- Coppia di immagini affiancate -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                            <!-- Foto 1 -->
-                            <div class="project-img-wrapper aspect-[4/3] border border-studio-line cursor-pointer relative"
-                                 onclick="openLightbox('${img1Encoded}', '${safeTitle}', '${safeLoc}')">
-                                <img src="${img1Encoded}" 
-                                     alt="${title} - ${location} (${proj.year}) - PROGETTO22 Architettura e Ingegneria" 
-                                     loading="lazy"
-                                     class="project-img w-full h-full object-cover">
-                            </div>
-
-                            <!-- Foto 2 -->
-                            <div class="project-img-wrapper aspect-[4/3] border border-studio-line cursor-pointer relative"
-                                 ${overlayText ? '' : `onclick="openLightbox('${img2Encoded}', '${safeTitle}', '${safeLoc}')"`}>
-                                <img src="${img2Encoded}" 
-                                     alt="${title} dettaglio - ${location} (${proj.year}) - PROGETTO22" 
-                                     loading="lazy"
-                                     class="project-img w-full h-full object-cover">
-                                ${secondImageOverlayHtml}
-                            </div>
+                const captionHTML = `
+                    <div class="pt-3.5 pb-3 border-b border-studio-line">
+                        <div class="flex items-baseline justify-between gap-4">
+                            <h3 class="font-display text-sm font-normal tracking-[0.02em] text-studio-ink">${displayTitle}</h3>
+                            <span class="text-xs font-mono text-neutral-400 shrink-0">${project.year}</span>
                         </div>
-
-                        <!-- Didascalia essenziale sotto la coppia -->
-                        <div class="mt-4 flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b border-studio-line pb-4">
-                            <div>
-                                <h3 class="font-display font-medium text-base md:text-lg text-studio-ink tracking-tight">
-                                    ${title}
-                                </h3>
-                                ${externalLinkHtml}
-                            </div>
-                            <div class="text-xs text-studio-muted tracking-[0.08em] uppercase sm:text-right">
-                                <span>${location}</span>
-                                <span class="mx-2 text-neutral-400">/</span>
-                                <span>${proj.year}</span>
-                                ${statusHtml}
-                            </div>
+                        <div class="flex items-baseline justify-between gap-4 mt-1">
+                            <p class="text-xs text-studio-muted font-light">${displayLocation}</p>
+                            ${statusHTML || linkHTML}
                         </div>
-                    </article>
+                    </div>
                 `;
-            }).join('');
+
+                const overlayHTML = displayOverlay ? `
+                    <div class="absolute inset-x-0 bottom-0 p-4 sm:p-6 bg-[#0A0A0A]/80 backdrop-blur-[2px] border-t border-white/15">
+                        <p class="text-[11px] sm:text-xs text-[#F4F4F2] font-light leading-relaxed tracking-[0.01em] text-justify">
+                            ${displayOverlay}
+                        </p>
+                    </div>
+                ` : '';
+
+                article.innerHTML = `
+                    <div class="relative aspect-[4/3] w-full bg-studio-surface border border-studio-line overflow-hidden">
+                        <!-- Foto 1 (Fissa) -->
+                        <img 
+                            src="${img1Encoded}" 
+                            alt="${displayTitle} — ${displayLocation} (${project.year}) — ${view1Label}" 
+                            loading="lazy"
+                            class="w-full h-full object-cover"
+                            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                        >
+                        <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-studio-surface">
+                            <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-studio-ink">${displayTitle} &mdash; ${view1Label}</span>
+                            <code class="text-[10px] font-mono text-neutral-400 mt-2 break-all">${project.img1}</code>
+                        </div>
+
+                        <!-- Foto 2 (Appare al passaggio del cursore su desktop o al tap su mobile) -->
+                        <div class="img-secondary absolute inset-0 w-full h-full bg-studio-surface">
+                            <img 
+                                src="${img2Encoded}" 
+                                alt="${displayTitle} — ${displayLocation} (${project.year}) — ${view2Label}" 
+                                loading="lazy"
+                                class="w-full h-full object-cover"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                            >
+                            <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-studio-surface">
+                                <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-studio-ink">${displayTitle} &mdash; ${view2Label}</span>
+                                <code class="text-[10px] font-mono text-studio-muted mt-2 break-all">${project.img2}</code>
+                            </div>
+                            ${overlayHTML}
+                        </div>
+
+                        <!-- Indicatore tattile discreto su smartphone/tablet -->
+                        <span class="photo-badge md:hidden absolute top-2.5 right-2.5 px-2 py-0.5 bg-studio-bg/90 border border-studio-line text-[10px] font-mono text-studio-ink pointer-events-none">
+                            1 / 2
+                        </span>
+                    </div>
+                    ${captionHTML}
+                `;
+
+                // Supporto touch su smartphone/tablet per alternare Foto 1 e Foto 2 al tap
+                article.addEventListener('click', () => {
+                    const isTapped = article.classList.toggle('is-tapped');
+                    const badge = article.querySelector('.photo-badge');
+                    if (badge) {
+                        badge.textContent = isTapped ? '2 / 2' : '1 / 2';
+                    }
+                });
+
+                grid.appendChild(article);
+            });
         }
 
         // Gestione Lightbox
