@@ -26,31 +26,17 @@
     <meta property="og:url" content="https://progetto22.com/">
     <meta property="og:title" content="PROGETTO22 | Studio di Architettura e Ingegneria a Pistoia e Barberino di Mugello">
     <meta property="og:description" content="Studio di architettura e ingegneria a Pistoia e Barberino di Mugello (FI). Progettazione architettonica, ristrutturazione, restauro, strutture, direzione lavori e consulenza tecnica.">
-    <meta property="og:image" content="https://progetto22.com/casa%20ag%201%20(1).jpg">
+    <meta property="og:image" content="https://progetto22.com/og-image.jpg">
     <meta property="og:image:alt" content="PROGETTO22 Studio di Architettura e Ingegneria">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="PROGETTO22 | Studio di Architettura e Ingegneria a Pistoia e Barberino di Mugello">
     <meta name="twitter:description" content="Studio di architettura e ingegneria a Pistoia e Barberino di Mugello (FI). Progettazione architettonica, ristrutturazione, restauro, strutture, direzione lavori e consulenza tecnica.">
-    <meta name="twitter:image" content="https://progetto22.com/casa%20ag%201%20(1).jpg">
+    <meta name="twitter:image" content="https://progetto22.com/og-image.jpg">
 
-    <!-- Google Analytics 4 (sostituire G-XXXXXXXXXX con il Measurement ID reale e gestire il consenso secondo GDPR) -->
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        const GA4_MEASUREMENT_ID = 'G-XXXXXXXXXX';
-        function trackStudioEvent(eventName, params) {
-            if (typeof gtag === 'function') {
-                gtag('event', eventName, params || {});
-            }
-        }
-    </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-        gtag('js', new Date());
-        gtag('config', GA4_MEASUREMENT_ID, { anonymize_ip: true });
-    </script>
+    <!-- Nessuna analytics di terze parti: gli eventi sono disattivati. -->
+    <script>function trackStudioEvent(){}</script>
 
     <!-- Dati Strutturati JSON-LD (Schema.org) per Google Local SEO & Rich Snippets -->
     <script type="application/ld+json">
@@ -70,7 +56,6 @@
           "@id": "https://progetto22.com/#org-entity",
           "name": "PROGETTO22",
           "url": "https://progetto22.com/",
-          "logo": "https://progetto22.com/casa%20ag%201%20(1).jpg",
           "email": "info@progetto22.com"
         },
         {
@@ -79,8 +64,7 @@
           "name": "PROGETTO22 — Architettura e Ingegneria",
           "alternateName": "Progetto 22",
           "url": "https://progetto22.com/",
-          "logo": "https://progetto22.com/casa%20ag%201%20(1).jpg",
-          "image": "https://progetto22.com/casa%20ag%201%20(1).jpg",
+          "image": "https://progetto22.com/og-image.jpg",
           "description": "Studio di architettura e ingegneria fondato dall'Ing. Marco Coppini, dal Geom. Daniele Livi e dall'Arch. Giorgio Pinelli con sedi a Pistoia e Barberino di Mugello (FI).",
           "foundingDate": "2022",
           "email": "info@progetto22.com",
@@ -198,36 +182,9 @@
     }
     </script>
     
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        studio: {
-                            bg: '#FAFAFA',
-                            surface: '#FFFFFF',
-                            ink: '#1A1A1A',
-                            muted: '#666666',
-                            line: '#E5E5E5',
-                            accent: '#2C2C2C'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
 
     <style>
         /* =========================================================
@@ -717,7 +674,7 @@
                         <!-- Marco Coppini -->
                         <div class="border-t border-studio-line pt-6">
                             <div class="aspect-[4/5] bg-neutral-100 border border-studio-line mb-4 overflow-hidden">
-                                <img src="MARCO.jpg" alt="Ing. Marco Coppini - PROGETTO22" loading="lazy" class="founder-portrait-img w-full h-full object-cover object-top">
+                                <img src="img/marco.webp" alt="Ing. Marco Coppini - PROGETTO22" loading="lazy" class="founder-portrait-img w-full h-full object-cover object-top">
                             </div>
                             <h3 class="font-display font-medium text-base text-studio-ink">Marco Coppini</h3>
                             <p class="text-xs italic text-studio-muted mt-0.5 mb-3" data-i18n="role_eng">Ingegnere · Progettazione strutturale</p>
@@ -729,7 +686,7 @@
                         <!-- Giorgio Pinelli -->
                         <div class="border-t border-studio-line pt-6">
                             <div class="aspect-[4/5] bg-neutral-100 border border-studio-line mb-4 overflow-hidden">
-                                <img src="GIORGIO.jpg" alt="Arch. Giorgio Pinelli - PROGETTO22" loading="lazy" class="founder-portrait-img w-full h-full object-cover object-top">
+                                <img src="img/giorgio.webp" alt="Arch. Giorgio Pinelli - PROGETTO22" loading="lazy" class="founder-portrait-img w-full h-full object-cover object-top">
                             </div>
                             <h3 class="font-display font-medium text-base text-studio-ink">Giorgio Pinelli</h3>
                             <p class="text-xs italic text-studio-muted mt-0.5 mb-3" data-i18n="role_arch">Architetto · Progettazione e coordinamento</p>
@@ -741,13 +698,13 @@
                         <!-- Daniele Livi -->
                         <div class="border-t border-studio-line pt-6">
                             <div class="aspect-[4/5] bg-neutral-100 border border-studio-line mb-4 overflow-hidden">
-                                <img src="DANIELE.jpg" alt="Geom. Daniele Livi - PROGETTO22" loading="lazy" class="founder-portrait-img w-full h-full object-cover object-top">
+                                <img src="img/daniele.webp" alt="Geom. Daniele Livi - PROGETTO22" loading="lazy" class="founder-portrait-img w-full h-full object-cover object-top">
                             </div>
                             <h3 class="font-display font-medium text-base text-studio-ink">Daniele Livi</h3>
                             <p class="text-xs italic text-studio-muted mt-0.5 mb-3" data-i18n="role_geom">Geometra · Consulenza tecnica e gestione patrimoniale</p>
                             <div class="space-y-3 text-xs font-light text-studio-muted leading-relaxed text-justify" data-i18n="desc_daniele">
-                                <p>Con una lunga e significativa carriera professionale alle spalle, maturata attraverso incarichi di rilievo e rapporti consolidati con una clientela qualificata, rappresenta per lo studio un riferimento di esperienza e competenza.</p>
-                                <p>La sua attività si distingue per la capacità di gestire rapporti professionali e istituzionali, affrontare questioni immobiliari e patrimoniali articolate e seguire operazioni che richiedono particolare sensibilità, discrezione e conoscenza delle dinamiche amministrative. Un patrimonio di relazioni, esperienza e capacità di gestione che costituisce un valore prezioso per Progetto 22.</p>
+                                <p>Con una lunga e significativa carriera professionale alle spalle, maturata attraverso incarichi di rilievo, consulenze tecniche in ambito contenzioso e presso il Tribunale e rapporti consolidati con una clientela qualificata, rappresenta per lo studio un riferimento di esperienza e competenza.</p>
+                                <p>La sua attività si distingue per la capacità di gestire rapporti professionali e istituzionali, affrontare questioni immobiliari e patrimoniali articolate e seguire operazioni che richiedono particolare sensibilità, discrezione e conoscenza delle dinamiche amministrative e di tribunale. Un patrimonio di relazioni, esperienza e capacità di gestione che costituisce un valore prezioso per Progetto 22.</p>
                             </div>
                         </div>
                     </div>
@@ -1085,7 +1042,7 @@
                 role_arch: "Architetto · Progettazione e coordinamento",
                 desc_giorgio: "Si occupa di progettazione architettonica, restauro e interior design, integrando sensibilità progettuale e conoscenza tecnica del processo edilizio. Coordina lo sviluppo degli interventi dalla concezione iniziale alla realizzazione, integrando progettazione architettonica, coordinamento tecnico ed esecutivo, direzione tecnica di cantiere e project management.",
                 role_geom: "Geometra · Consulenza tecnica e gestione patrimoniale",
-                desc_daniele: "<p>Con una lunga e significativa carriera professionale alle spalle, maturata attraverso incarichi di rilievo e rapporti consolidati con una clientela qualificata, rappresenta per lo studio un riferimento di esperienza e competenza.</p><p>La sua attività si distingue per la capacità di gestire rapporti professionali e istituzionali, affrontare questioni immobiliari e patrimoniali articolate e seguire operazioni che richiedono particolare sensibilità, discrezione e conoscenza delle dinamiche amministrative. Un patrimonio di relazioni, esperienza e capacità di gestione che costituisce un valore prezioso per Progetto 22.</p>",
+                desc_daniele: "<p>Con una lunga e significativa carriera professionale alle spalle, maturata attraverso incarichi di rilievo, consulenze tecniche in ambito contenzioso e presso il Tribunale e rapporti consolidati con una clientela qualificata, rappresenta per lo studio un riferimento di esperienza e competenza.</p><p>La sua attività si distingue per la capacità di gestire rapporti professionali e istituzionali, affrontare questioni immobiliari e patrimoniali articolate e seguire operazioni che richiedono particolare sensibilità, discrezione e conoscenza delle dinamiche amministrative e di tribunale. Un patrimonio di relazioni, esperienza e capacità di gestione che costituisce un valore prezioso per Progetto 22.</p>",
                 manifesto_title: "Esperienza e innovazione, in equilibrio.",
                 manifesto_p1: "La solidità dell'esperienza incontra una visione contemporanea della progettazione.",
                 manifesto_p2: "Alla conoscenza approfondita del patrimonio immobiliare, delle sue dinamiche tecniche, amministrative e patrimoniali si affiancano un approccio progettuale aggiornato, l'evoluzione tecnologica e l'utilizzo di nuovi strumenti e metodologie di lavoro.",
@@ -1119,8 +1076,8 @@
                 privacy_modal_title: "Informativa sulla Privacy (Art. 13 Reg. UE 2016/679)",
                 privacy_modal_p1: '<strong class="font-normal text-studio-ink">Titolari del Trattamento:</strong><br>Ing. Marco Coppini (P.IVA 01941270472), Geom. Daniele Livi (P.IVA 01653190486) e Arch. Giorgio Pinelli (P.IVA 06437430488), operanti presso le sedi di Vicolo dei Pedoni snc, 51100 Pistoia (PT) e Corso Bartolomeo Corsini 41, 50031 Barberino di Mugello (FI). Email di contatto: info@progetto22.com.',
                 privacy_modal_p2: '<strong class="font-normal text-studio-ink">Finalità e Base Giuridica:</strong><br>I dati personali forniti volontariamente tramite il modulo di contatto o via posta elettronica (nome, email, telefono, dettagli tecnici della richiesta) sono trattati esclusivamente per rispondere alle richieste di informazioni, formulare preventivi o fissare incontri professionali.',
-                privacy_modal_p3: '<strong class="font-normal text-studio-ink">Modalità di Trattamento e Conservazione:</strong><br>Il trattamento avviene mediante strumenti informatici e telematici con misure di sicurezza adeguate. I dati non vengono ceduti a terzi né diffusi, e sono conservati per il tempo strettamente necessario all\'evasione della richiesta o all\'adempimento di obblighi di legge.',
-                privacy_modal_p4: '<strong class="font-normal text-studio-ink">Cookie Tecnici e Monitoraggio:</strong><br>Il presente sito utilizza risorse tecniche per la visualizzazione delle pagine e statistiche di monitoraggio configurate nel rispetto del Reg. UE 2016/679 (GDPR).'
+                privacy_modal_p3: '<strong class="font-normal text-studio-ink">Modalità di Trattamento e Conservazione:</strong><br>Il trattamento avviene mediante strumenti informatici e telematici con misure di sicurezza adeguate. I dati non vengono diffusi. Per recapitarci i messaggi inviati dal modulo di contatto ci avvaliamo del servizio Formspree (Formspree, Inc., Stati Uniti); per il resto i dati non vengono ceduti a terzi e sono conservati per il tempo strettamente necessario all\'evasione della richiesta o all\'adempimento di obblighi di legge.',
+                privacy_modal_p4: '<strong class="font-normal text-studio-ink">Cookie e Strumenti di Terze Parti:</strong><br>Il sito non utilizza cookie di profilazione né strumenti di analisi statistica. Caratteri e stili sono ospitati sul sito stesso. Le mappe nella sezione Contatti sono incorporate da Google Maps, che può impostare propri cookie quando vengono caricate.'
             },
             en: {
                 doc_title: "PROGETTO22 | Architecture & Engineering Studio — Pistoia & Barberino di Mugello",
@@ -1173,7 +1130,7 @@
                 role_arch: "Architect · Design & Coordination",
                 desc_giorgio: "Focuses on architectural design, restoration, and interior design, combining design sensitivity with technical knowledge of the building process. Coordinates project development from initial concept to completion, integrating architectural design, technical and executive coordination, technical site management, and project management.",
                 role_geom: "Surveyor · Technical Consulting & Asset Management",
-                desc_daniele: "<p>With a long and distinguished professional career behind him, built through high-profile assignments and consolidated relationships with a qualified clientele, he represents a benchmark of experience and expertise for the studio.</p><p>His work stands out for his ability to manage professional and institutional relations, handle complex real estate and asset matters, and oversee operations requiring particular sensitivity, discretion, and knowledge of administrative dynamics. A wealth of relationships, experience, and management skills that constitutes a valuable asset for Progetto 22.</p>",
+                desc_daniele: "<p>With a long and distinguished professional career behind him, built through high-profile assignments, technical consultancy in litigation matters and before the Court, and consolidated relationships with a qualified clientele, he represents a benchmark of experience and expertise for the studio.</p><p>His work stands out for his ability to manage professional and institutional relations, handle complex real estate and asset matters, and oversee operations requiring particular sensitivity, discretion, and knowledge of administrative and court dynamics. A wealth of relationships, experience, and management skills that constitutes a valuable asset for Progetto 22.</p>",
                 manifesto_title: "Experience and innovation, in balance.",
                 manifesto_p1: "The solidity of experience meets a contemporary vision of design.",
                 manifesto_p2: "In-depth knowledge of real estate assets and their technical, administrative, and patrimonial dynamics is paired with an updated design approach, technological evolution, and the adoption of new tools and working methodologies.",
@@ -1207,8 +1164,8 @@
                 privacy_modal_title: "Privacy Policy (Art. 13 EU Reg. 2016/679)",
                 privacy_modal_p1: '<strong class="font-normal text-studio-ink">Data Controllers:</strong><br>Eng. Marco Coppini (VAT 01941270472), Surv. Daniele Livi (VAT 01653190486) and Arch. Giorgio Pinelli (VAT 06437430488), operating at Vicolo dei Pedoni snc, 51100 Pistoia (PT) and Corso Bartolomeo Corsini 41, 50031 Barberino di Mugello (FI), Italy. Contact email: info@progetto22.com.',
                 privacy_modal_p2: '<strong class="font-normal text-studio-ink">Purpose & Legal Basis:</strong><br>Personal data voluntarily provided via the contact form or email (name, email, phone, technical details of the inquiry) are processed solely to respond to requests for information, prepare quotes or schedule professional meetings.',
-                privacy_modal_p3: '<strong class="font-normal text-studio-ink">Processing & Retention:</strong><br>Data are processed electronically with appropriate security measures, are never disclosed or transferred to third parties, and are retained strictly for the time required to handle the request or fulfill legal obligations.',
-                privacy_modal_p4: '<strong class="font-normal text-studio-ink">Technical Cookies & Monitoring:</strong><br>This website uses technical resources for page display and monitoring analytics configured in accordance with EU Reg. 2016/679 (GDPR).'
+                privacy_modal_p3: '<strong class="font-normal text-studio-ink">Processing &amp; Retention:</strong><br>Data are processed electronically with appropriate security measures and are never disclosed. To deliver messages sent through the contact form we use the Formspree service (Formspree, Inc., United States); otherwise data are not transferred to third parties and are retained strictly for the time required to handle the request or fulfill legal obligations.',
+                privacy_modal_p4: '<strong class="font-normal text-studio-ink">Cookies &amp; Third-Party Tools:</strong><br>This website does not use profiling cookies or analytics tools. Fonts and styles are hosted on the site itself. The maps in the Contact section are embedded from Google Maps, which may set its own cookies when loaded.'
             }
         };
 
@@ -1222,8 +1179,8 @@
                 year: '2026',
                 statusLabel: 'in progress',
                 statusLabelEn: 'in progress',
-                img1: 'GIULIANI 3.jpg',
-                img2: 'GIULIANI 1.jpg'
+                img1: 'img/giuliani-3.webp',
+                img2: 'img/giuliani-1.webp'
             },
             {
                 id: '02',
@@ -1234,8 +1191,8 @@
                 year: '2026',
                 statusLabel: 'in progress',
                 statusLabelEn: 'in progress',
-                img1: 'Villa toscana al tramonto.png',
-                img2: 'ChatGPT Image 31 lug 2026, 16_12_34.png'
+                img1: 'img/riqualificazione-storica-1.webp',
+                img2: 'img/riqualificazione-storica-2.webp'
             },
             {
                 id: '03',
@@ -1244,8 +1201,8 @@
                 location: 'Monsummano Terme (Pistoia)',
                 locationEn: 'Monsummano Terme (Pistoia)',
                 year: '2026',
-                img1: 'IMG_5367.jpg',
-                img2: 'IMG_5871.jpg'
+                img1: 'img/img-5367.webp',
+                img2: 'img/img-5871.webp'
             },
             {
                 id: '04',
@@ -1254,8 +1211,8 @@
                 location: 'Donoratico (Livorno)',
                 locationEn: 'Donoratico (Livorno)',
                 year: '2025',
-                img1: '20250207_143825 (1).jpg',
-                img2: '20250324_150149 (1).jpg'
+                img1: 'img/20250207-143825-1.webp',
+                img2: 'img/20250324-150149-1.webp'
             },
             {
                 id: '05',
@@ -1264,8 +1221,8 @@
                 location: 'Carmignano (Prato)',
                 locationEn: 'Carmignano (Prato)',
                 year: '2025',
-                img1: 'IMG_4231.jpg',
-                img2: 'IMG_4096.jpg'
+                img1: 'img/img-4231.webp',
+                img2: 'img/img-4096.webp'
             },
             {
                 id: '06',
@@ -1274,8 +1231,8 @@
                 location: 'Montespertoli (Firenze)',
                 locationEn: 'Montespertoli (Florence)',
                 year: '2025',
-                img1: '20250924_102710.jpg',
-                img2: '20251127_124806.jpg'
+                img1: 'img/20250924-102710.webp',
+                img2: 'img/20251127-124806.webp'
             },
             {
                 id: '07',
@@ -1284,8 +1241,8 @@
                 location: 'Waterfront di Levante — Genova',
                 locationEn: 'Waterfront di Levante — Genoa',
                 year: '2024',
-                img1: '20240809_094614 (1).jpg',
-                img2: '20240814_164358 (1).jpg',
+                img1: 'img/20240809-094614-1.webp',
+                img2: 'img/20240814-164358-1.webp',
                 captionOverlay: "Un'esperienza professionale intensa e avvincente all'interno di un intervento residenziale di straordinaria complessità, a Genova, in prossimità del Padiglione Blu progettato da Renzo Piano Building Workshop (RPBW). In collaborazione con il responsabile di commessa di CDS Costruzioni S.p.A., abbiamo fornito supporto tecnico e operativo nella fase finale dei lavori, occupandoci delle attività di verifica, completamento e consegna delle unità abitative ai clienti finali. Una sfida fatta di coordinamento, gestione delle criticità e problem solving, arricchita dall'incontro con professionalità e persone di grande valore.",
                 captionOverlayEn: "An intense and rewarding professional experience within a residential development of extraordinary complexity in Genoa, adjacent to the Blue Pavilion designed by Renzo Piano Building Workshop (RPBW). In collaboration with the project manager of CDS Costruzioni S.p.A., we provided technical and operational support during the final stage of construction, overseeing inspection, completion and handover of the residential units to end clients. A challenge defined by coordination, issue resolution and problem solving, enriched by working alongside professionals of great value."
             },
@@ -1296,8 +1253,8 @@
                 location: 'Pistoia',
                 locationEn: 'Pistoia',
                 year: '2024',
-                img1: 'GIORGIO-2.jpg',
-                img2: 'GIORGIO-11.jpg'
+                img1: 'img/giorgio-2.webp',
+                img2: 'img/giorgio-11.webp'
             },
             {
                 id: '09',
@@ -1306,8 +1263,8 @@
                 location: 'Barberino di Mugello (Firenze)',
                 locationEn: 'Barberino di Mugello (Florence)',
                 year: '2023',
-                img1: '20240216_110150 (1).jpg',
-                img2: '20240716_144530 copy (1).jpg',
+                img1: 'img/20240216-110150-1.webp',
+                img2: 'img/20240716-144530-copy-1.webp',
                 captionOverlay: 'Non conservare semplicemente il passato, ma comprenderlo, valorizzarlo e renderlo capace di dialogare con il presente e con il futuro.',
                 captionOverlayEn: 'Not merely preserving the past, but understanding it, enhancing its value and enabling it to converse with the present and the future.'
             },
@@ -1318,8 +1275,8 @@
                 location: 'Barberino di Mugello (Firenze)',
                 locationEn: 'Barberino di Mugello (Florence)',
                 year: '2023',
-                img1: '2.jpg',
-                img2: '3.jpg',
+                img1: 'img/2.webp',
+                img2: 'img/3.webp',
                 captionOverlay: "La qualità di uno spazio non si misura soltanto nell'insieme, ma soprattutto nella cura dei suoi dettagli.",
                 captionOverlayEn: 'The quality of a space is not measured solely as a whole, but above all in the care devoted to its details.'
             },
@@ -1330,8 +1287,8 @@
                 location: 'Abetone (Pistoia)',
                 locationEn: 'Abetone (Pistoia)',
                 year: '2023',
-                img1: '20230807_152821.jpg',
-                img2: '20230904_155427.jpg'
+                img1: 'img/20230807-152821.webp',
+                img2: 'img/20230904-155427.webp'
             },
             {
                 id: '12',
@@ -1340,8 +1297,8 @@
                 location: 'Piteglio (Pistoia)',
                 locationEn: 'Piteglio (Pistoia)',
                 year: '2022',
-                img1: 'st 2.jpeg',
-                img2: 'st 1.jpeg'
+                img1: 'img/st-2.webp',
+                img2: 'img/st-1.webp'
             },
             {
                 id: '13',
@@ -1350,8 +1307,8 @@
                 location: 'Montecatini Terme (Pistoia)',
                 locationEn: 'Montecatini Terme (Pistoia)',
                 year: '2022',
-                img1: 'IMG_7688.jpg',
-                img2: 'IMG_7689.jpg'
+                img1: 'img/img-7688.webp',
+                img2: 'img/img-7689.webp'
             },
             {
                 id: '14',
@@ -1360,8 +1317,8 @@
                 location: 'Scandicci (Firenze)',
                 locationEn: 'Scandicci (Florence)',
                 year: '2022',
-                img1: 'IMG_20220401_175137.jpg',
-                img2: 'IMG_20220401_175312.jpg'
+                img1: 'img/img-20220401-175137.webp',
+                img2: 'img/img-20220401-175312.webp'
             },
             {
                 id: '15',
@@ -1370,8 +1327,8 @@
                 location: 'Paganico (Grosseto)',
                 locationEn: 'Paganico (Grosseto)',
                 year: '2022',
-                img1: '20231012_160716.jpg',
-                img2: '20231012_160802.jpg'
+                img1: 'img/20231012-160716.webp',
+                img2: 'img/20231012-160802.webp'
             },
             {
                 id: '16',
@@ -1382,8 +1339,8 @@
                 year: '2020',
                 statusLabel: 'idea progettuale',
                 statusLabelEn: 'design concept',
-                img1: 'Cucina elegante con tavolo da colazione (1).jpg',
-                img2: 'Cucina di lusso con vista sul giardino (1).jpg'
+                img1: 'img/casa-cm-1.webp',
+                img2: 'img/casa-cm-2.webp'
             },
             {
                 id: '17',
@@ -1392,8 +1349,8 @@
                 location: 'Barberino di Mugello (Firenze)',
                 locationEn: 'Barberino di Mugello (Florence)',
                 year: '2020',
-                img1: 'APPARTAMENTO FINI.jpeg',
-                img2: 'IMG_20210615_121212.jpg'
+                img1: 'img/appartamento-fini.webp',
+                img2: 'img/img-20210615-121212.webp'
             },
             {
                 id: '18',
@@ -1404,8 +1361,8 @@
                 year: '2020',
                 statusLabel: 'idea progettuale',
                 statusLabelEn: 'design concept',
-                img1: '7_View02_Post.jpg',
-                img2: '7_View07_Post.jpg'
+                img1: 'img/7-view02-post.webp',
+                img2: 'img/7-view07-post.webp'
             },
             {
                 id: '19',
@@ -1414,8 +1371,8 @@
                 location: 'Pistoia',
                 locationEn: 'Pistoia',
                 year: '2019',
-                img1: 'WhatsApp Image 2020-06-11 at 00.32.26 (1).jpeg',
-                img2: 'WhatsApp Image 2020-06-11 at 00.32.25 (1).jpeg'
+                img1: 'img/whatsapp-image-2020-06-11-at-00-32-26-1.webp',
+                img2: 'img/whatsapp-image-2020-06-11-at-00-32-25-1.webp'
             },
             {
                 id: '20',
@@ -1426,8 +1383,8 @@
                 year: '2019',
                 statusLabel: 'idea progettuale',
                 statusLabelEn: 'design concept',
-                img1: '1.jpg',
-                img2: '2_2.jpg'
+                img1: 'img/1.webp',
+                img2: 'img/2-2.webp'
             },
             {
                 id: '21',
@@ -1438,8 +1395,8 @@
                 year: '2019',
                 statusLabel: 'idea progettuale',
                 statusLabelEn: 'design concept',
-                img1: 'Icons 03 - Interior view.jpg',
-                img2: 'Icons 04 - Interior view.jpg'
+                img1: 'img/icons-03-interior-view.webp',
+                img2: 'img/icons-04-interior-view.webp'
             },
             {
                 id: '22',
@@ -1450,8 +1407,8 @@
                 year: '2018',
                 link: 'https://www.tuogourmet.it',
                 linkLabel: 'www.tuogourmet.it',
-                img1: 'tuo 1.jpg',
-                img2: 'tuo 2.jpg'
+                img1: 'img/tuo-1.webp',
+                img2: 'img/tuo-2.webp'
             },
             {
                 id: '23',
@@ -1460,8 +1417,8 @@
                 location: 'Pontassieve (Firenze)',
                 locationEn: 'Pontassieve (Florence)',
                 year: '2018',
-                img1: 'casa ag 1 (1).jpg',
-                img2: 'casa ag 2 (1).jpg'
+                img1: 'img/casa-ag-1-1.webp',
+                img2: 'img/casa-ag-2-1.webp'
             },
             {
                 id: '24',
@@ -1470,8 +1427,8 @@
                 location: 'Pistoia',
                 locationEn: 'Pistoia',
                 year: '2017',
-                img1: 'IMG_20190329_121647.jpg',
-                img2: 'IMG_20190329_121838.jpg'
+                img1: 'img/img-20190329-121647.webp',
+                img2: 'img/img-20190329-121838.webp'
             },
             {
                 id: '25',
@@ -1480,8 +1437,8 @@
                 location: 'Venezia',
                 locationEn: 'Venice',
                 year: '2015',
-                img1: "l'o 6.jpg",
-                img2: "l'o 5.jpg"
+                img1: "img/l-o-6.webp",
+                img2: "img/l-o-5.webp"
             },
             {
                 id: '26',
@@ -1490,8 +1447,8 @@
                 location: 'Firenze',
                 locationEn: 'Florence',
                 year: '2012',
-                img1: "l'o 3.jpg",
-                img2: "l'o 4.jpg"
+                img1: "img/l-o-3.webp",
+                img2: "img/l-o-4.webp"
             }
         ];
 
